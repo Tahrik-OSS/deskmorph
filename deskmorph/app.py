@@ -557,6 +557,9 @@ class DeskMorphApp(Adw.Application):
                       "DeskMorph is not affiliated with Apple, Microsoft or Canonical. "
                       "Looks are built from open-source community themes."),
         )
+        about.set_website("https://github.com/Tahrik-OSS/deskmorph")
+        about.set_issue_url("https://github.com/Tahrik-OSS/deskmorph/issues")
+        about.add_link("Buy Me a Coffee", "https://www.buymeacoffee.com/tahrikstudio")
         try:
             manifest = assets.load_manifest()
             credits = [f"{a.title} ({a.license}) {a.homepage}".strip()

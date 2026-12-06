@@ -54,6 +54,7 @@
   <url type="homepage">https://github.com/Tahrik-OSS/deskmorph</url>
   <url type="bugtracker">https://github.com/Tahrik-OSS/deskmorph/issues</url>
   <url type="vcs-browser">https://github.com/Tahrik-OSS/deskmorph</url>
+  <url type="donation">https://www.buymeacoffee.com/tahrikstudio</url>
   <url type="contribute">https://github.com/Tahrik-OSS/deskmorph/blob/main/CONTRIBUTING.md</url>
   <developer id="io.github.tahrik_oss">
     <name>Tahrik Studio</name>

@@ -17,6 +17,7 @@ and can be restored at any time.
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/license-GPL--3.0--or--later-blue.svg)](LICENSE)
 ![GNOME 45+](https://img.shields.io/badge/GNOME-45%2B-4a86cf?logo=gnome&logoColor=white)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776ab?logo=python&logoColor=white)
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-ffdd00?logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/tahrikstudio)
 
 [Looks](#desktop-looks) · [Install](#install-deskmorph) · [Usage](#usage) ·
 [FAQ](#faq) · [Contributing](CONTRIBUTING.md) · [News on OpenSourceFeed](https://opensourcefeed.org)
@@ -224,6 +225,11 @@ Tests never touch your real desktop: dconf and GNOME Shell are replaced by in-me
 
 If DeskMorph made your desktop more fun, please **star the repository**. It helps other
 Linux users find it. Sharing a screenshot of your favourite look also helps a lot.
+
+DeskMorph is free and stays free. If you want to support its development, you can
+[buy Tahrik Studio a coffee](https://www.buymeacoffee.com/tahrikstudio).
+
+<a href="https://www.buymeacoffee.com/tahrikstudio"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-support-ffdd00?logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
 
 ## Credits
 
