@@ -7,6 +7,13 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Title bars of X11 (XWayland) windows now follow the new look right away. Mutter's
+  frames helper is restarted after every switch, revert and restore.
+- Luna and Classic 98: libadwaita window buttons match the look, Luna inactive title bars
+  are pale blue, and title bar contents of inactive windows are no longer faded.
+
 ## [0.1.0] - 2026-12-05
 
 ### Added

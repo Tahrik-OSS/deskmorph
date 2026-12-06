@@ -9,6 +9,7 @@ from __future__ import annotations
 import io
 import json
 import os
+import shutil
 import tarfile
 import tempfile
 import unittest
@@ -114,6 +115,7 @@ class TempHome(unittest.TestCase):
             mock.patch.object(sysdeps, "gmenu_installed", lambda: self.gmenu),
             mock.patch.object(sysdeps, "install", self.sys_install),
             # CI machines have no GNOME Shell, so no stock Shell stylesheet.
+            mock.patch.object(applier, "restart_x11_frames", lambda: False),
             mock.patch.object(applier, "_stock_shell_css",
                               lambda variant="light": "/* stock GNOME Shell */\n"),
         ]
@@ -449,6 +451,38 @@ class ApplyRestoreTests(TempHome):
         got = {k: v for k, v in d.db.items() if "media-keys" not in k}
         self.assertEqual(got, ORIGINAL)
 
+
+
+
+class X11FramesTests(unittest.TestCase):
+    def test_restarts_only_own_frames_helper(self):
+        with tempfile.TemporaryDirectory() as d:
+            proc = Path(d) / "proc"
+            exe = Path(d) / "mutter-x11-frames"
+            exe.write_text("")
+            for pid, argv in (("101", f"{exe}\0".encode()),
+                              ("102", b"/usr/bin/gnome-shell\0")):
+                (proc / pid).mkdir(parents=True)
+                (proc / pid / "cmdline").write_bytes(argv)
+                (proc / pid / "environ").write_bytes(b"DISPLAY=:7\0GDK_BACKEND=x11\0")
+
+            def kill(pid, _sig):
+                shutil.rmtree(proc / str(pid))  # the helper exits
+
+            with mock.patch.object(applier.os, "kill", side_effect=kill) as k, \
+                    mock.patch.object(applier.subprocess, "Popen") as popen:
+                self.assertTrue(applier.restart_x11_frames(proc))
+            k.assert_called_once_with(101, applier.signal.SIGTERM)
+            argv, kwargs = popen.call_args
+            self.assertEqual(argv[0], [str(exe)])
+            self.assertEqual(kwargs["env"]["DISPLAY"], ":7")
+            self.assertNotIn("WAYLAND_DISPLAY", kwargs["env"])
+
+    def test_no_helper_no_action(self):
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(applier.subprocess, "Popen") as popen:
+            self.assertFalse(applier.restart_x11_frames(Path(d)))
+            popen.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()

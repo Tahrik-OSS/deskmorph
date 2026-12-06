@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
+import signal
+import subprocess
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -201,6 +204,63 @@ def _hash_image_urls(css: str, asset_dir: Path) -> str:
             shutil.copyfile(src, dst)
         return f'url("{dst}")'
     return _URL_RE.sub(repl, css)
+
+
+X11_FRAMES = "mutter-x11-frames"
+
+
+def _frames_helpers(proc_dir: Path) -> list[tuple[int, str, dict[str, str]]]:
+    """(pid, executable, environment) of this user's X11 frames helpers."""
+    uid = os.getuid()
+    found = []
+    for entry in proc_dir.iterdir():
+        if not entry.name.isdigit():
+            continue
+        try:
+            if entry.stat().st_uid != uid:
+                continue
+            exe = (entry / "cmdline").read_bytes().split(b"\0", 1)[0].decode(errors="replace")
+            if os.path.basename(exe) != X11_FRAMES:
+                continue
+            env = dict(item.split("=", 1) for item in
+                       (entry / "environ").read_bytes().decode(errors="replace").split("\0")
+                       if "=" in item)
+        except OSError:
+            continue
+        found.append((int(entry.name), exe, env))
+    return found
+
+
+def restart_x11_frames(proc_dir: Path = Path("/proc"), timeout: float = 3.0) -> bool:
+    """Make the title bars of X11 (XWayland) windows follow the new theme.
+
+    Mutter draws those title bars in a helper process that reads the GTK 4
+    styling only at start-up, and Mutter does not start a new one if it
+    exits. So the helper is stopped and started again here, with the same
+    executable and X display. Returns True if a helper was restarted."""
+    helpers = _frames_helpers(proc_dir)
+    if not helpers:
+        return False
+    pid, exe, old_env = helpers[0]
+    if not os.path.isfile(exe):
+        return False  # never stop the helper if it cannot be started again
+    for p, _exe, _env in helpers:
+        try:
+            os.kill(p, signal.SIGTERM)
+        except OSError:
+            pass
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline and any((proc_dir / str(p)).exists() for p, _e, _v in helpers):
+        time.sleep(0.05)
+    env = dict(os.environ)
+    for key in ("DISPLAY", "XAUTHORITY", "GDK_BACKEND"):
+        if key in old_env:
+            env[key] = old_env[key]
+    env.setdefault("GDK_BACKEND", "x11")
+    env.pop("WAYLAND_DISPLAY", None)
+    subprocess.Popen([exe], env=env, start_new_session=True, stdin=subprocess.DEVNULL,
+                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, close_fds=True)
+    return True
 
 
 def apply_gtk4(spec: str | None, data_dir: Path | None = None) -> None:
@@ -403,6 +463,7 @@ class Applier:
                              (menu_hint or not sysdeps.gmenu_installed())):
                 result.warnings.append(f"{uuid}: {errs[-1]}")
 
+        restart_x11_frames()
         _set_current({"profile": profile.id, "variant": var.id})
         self.progress(f"{profile.label} applied.")
         return result
@@ -421,12 +482,14 @@ class Applier:
             raise backup.SnapshotError("No original layout saved yet: nothing was changed.")
         self.progress("Restoring your original layout…")
         self._keep_companion(lambda: backup.restore(paths.original_snapshot_dir(), self.dconf))
+        restart_x11_frames()
         _set_current(None)
         self.progress("Original layout restored.")
 
     def revert_last(self, previous: dict | None) -> None:
         self.progress("Reverting to previous look…")
         self._keep_companion(lambda: backup.restore(paths.last_snapshot_dir(), self.dconf))
+        restart_x11_frames()
         _set_current(previous)
         self.progress("Reverted.")
 
