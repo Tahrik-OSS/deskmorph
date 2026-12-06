@@ -78,7 +78,9 @@ reverse at any moment.
 - `gir1.2-gmenu-3.0` for the start menus and `gir1.2-gnomedesktop-3.0` for desktop icons.
   The .deb depends on both. Otherwise DeskMorph installs them through PackageKit the first
   time a look needs them.
-- The classic cascading menus of Luna, Classic 98 and Human need GNOME 48 or newer.
+- The classic cascading menus of Luna, Classic 98 and Human need GNOME 48 or 49. On GNOME 45
+  to 47, Luna and Classic 98 use ArcMenu and Human uses the standard Applications and Places
+  menus instead.
 - Internet access the first time you use each look.
 
 ## Install DeskMorph
