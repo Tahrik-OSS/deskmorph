@@ -150,6 +150,11 @@ def _install_pkexec(names: list[str]) -> None:
         raise SysDepError(msg[-1] if msg else f"pkexec exited with {proc.returncode}")
 
 
+def _service_missing(exc: Exception) -> bool:
+    text = str(exc)
+    return any(k in text for k in ("ServiceUnknown", "NameHasNoOwner", "not provided by any .service"))
+
+
 def install(names: list[str], progress: Progress | None = None) -> None:
     """Install system packages, asking for the admin password via polkit."""
     if progress:
@@ -159,7 +164,11 @@ def install(names: list[str], progress: Progress | None = None) -> None:
         return
     except SysDepError:
         raise  # PackageKit answered: the user cancelled or the install failed
-    except Exception as exc:  # PackageKit unreachable or refused the call: try pkexec
+    except Exception as exc:
+        # Only use pkexec when PackageKit is not installed at all. Any other
+        # failure may come after the password dialog, and pkexec would ask again.
+        if not _service_missing(exc):
+            raise SysDepError(str(exc)) from exc
         pk_error = exc
     try:
         _install_pkexec(names)

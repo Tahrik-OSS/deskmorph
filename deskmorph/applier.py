@@ -206,6 +206,9 @@ def _hash_image_urls(css: str, asset_dir: Path) -> str:
     return _URL_RE.sub(repl, css)
 
 
+SETUP_LOGOUT_HINT = ("DeskMorph downloaded the Shell extensions for all looks. Log out and back "
+                     "in once to finish; after that, switching looks needs no logout.")
+LIBS_RETRY_HINT = "Use the menu item “Install system libraries” to try again."
 MENU_LOGOUT_HINT = ("The classic menus were installed. Log out and back in once to use them; "
                     "until then the previous menu is shown.")
 MENU_UPDATE_HINT = "The classic menus were updated. Log out and back in once to load the new version."
@@ -415,14 +418,19 @@ class Applier:
 
         # Before the extensions: GNOME Shell loads a newly installed extension at
         # once, and a failed load is remembered until the next login.
-        menu_ext = [profiles.CLASSIC_MENU] if profile.classic_menu else []
-        missing = sysdeps.missing_packages(profile.extensions + menu_ext)
-        if missing:
-            self.progress("This look needs system libraries…")
+        # The libraries of every look are installed in one request, so the
+        # password is asked at most once. If the user declines, DeskMorph does
+        # not ask again on its own (see install_system_libraries()).
+        missing = sysdeps.missing_packages(profiles.all_extensions())
+        if missing and not settings().get("sysdeps_declined"):
+            self.progress("DeskMorph needs system libraries (one-time setup)…")
             try:
                 sysdeps.install(missing, self.progress)
             except Exception as exc:
-                result.warnings.append(f"Could not install {', '.join(missing)}: {exc}")
+                st = settings()
+                st["sysdeps_declined"] = True
+                save_settings(st)
+                result.warnings.append(f"Could not install {', '.join(missing)}: {exc}. {LIBS_RETRY_HINT}")
 
         self.progress("Checking Shell extensions…")
         installed = self.ext.list()
@@ -444,19 +452,28 @@ class Applier:
             wanted_exts.append(menu)
             if menu_ready:
                 wanted_exts = [u for u in wanted_exts if u not in profile.menu_replaces]
-        for uuid in list(wanted_exts):
-            if uuid in installed or uuid == profiles.CLASSIC_MENU:
-                continue
+        # One-time setup: the extensions of every look are fetched together,
+        # so one logout makes all looks work and no later switch asks again.
+        pending = [u for u in profiles.all_extensions()
+                   if u not in installed and u != profiles.CLASSIC_MENU and not self.ext.on_disk(u)]
+        if pending:
+            self.progress("Downloading Shell extensions for all looks (one-time setup)…")
+        for uuid in pending:
             try:
                 self.ext.install(uuid, self.progress)
             except ExtensionError as exc:
+                if uuid not in wanted_exts:
+                    continue  # another look's extension: tried again next time
                 if uuid not in profiles.OPTIONAL_EXTENSIONS:
                     raise
                 wanted_exts.remove(uuid)
                 result.warnings.append(
                     f"Skipped the optional extension {uuid.split('@')[0]} ({exc}). "
                     "Apply the look again to retry.")
-        result.needs_logout = result.needs_logout or self.ext.needs_logout
+        loaded = self.ext.list()
+        if any(u not in loaded for u in wanted_exts if u != profiles.CLASSIC_MENU):
+            result.needs_logout = True
+            result.warnings.append(SETUP_LOGOUT_HINT)
 
         self.progress("Applying layout…")
         version = shell_version(self.ext)
@@ -522,6 +539,17 @@ class Applier:
         _set_current({"profile": profile.id, "variant": var.id})
         self.progress(f"{profile.label} applied.")
         return result
+
+    def install_system_libraries(self) -> list[str]:
+        """Install the libraries every look needs, asking for the password once.
+        Returns the packages that were missing."""
+        missing = sysdeps.missing_packages(profiles.all_extensions())
+        st = settings()
+        st.pop("sysdeps_declined", None)
+        save_settings(st)
+        if missing:
+            sysdeps.install(missing, self.progress)
+        return missing
 
     # ------------------------------------------------------------ restore
 

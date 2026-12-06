@@ -1,11 +1,10 @@
-"""GNOME Shell extension handling through the Shell's own D-Bus API.
+"""GNOME Shell extension handling.
 
-Installing goes through org.gnome.Shell.Extensions.InstallRemoteExtension, so
-no root is needed and it works from a Flatpak sandbox. GNOME Shell shows its
-own confirmation dialog and loads the extension immediately (no logout).
-If that API is unavailable, extensions are downloaded from
-extensions.gnome.org and unpacked into ~/.local/share/gnome-shell/extensions;
-those need one logout on Wayland before they load.
+Extensions are downloaded from extensions.gnome.org and unpacked into
+~/.local/share/gnome-shell/extensions (no root, works from a Flatpak sandbox).
+DeskMorph fetches the extensions of every look in one go, so the user logs
+out once and never sees one confirmation dialog per extension. GNOME Shell's
+D-Bus API is used to list, enable and inspect extensions.
 """
 
 from __future__ import annotations
@@ -126,28 +125,21 @@ class ShellExtensions:
 
     # ------------------------------------------------------------ install
 
-    def install(self, uuid: str, progress: Progress | None = None) -> None:
-        if progress:
-            progress(f"Installing Shell extension {uuid.split('@')[0]}… (confirm in GNOME dialog)")
-        if self._proxy:
-            from gi.repository import GLib
+    def on_disk(self, uuid: str) -> bool:
+        """True if the extension is unpacked, even if GNOME Shell has not loaded it yet."""
+        return any((root / uuid / "metadata.json").is_file()
+                   for root in (paths.extensions_dir(), Path("/usr/share/gnome-shell/extensions")))
 
-            try:
-                res = self._proxy.call_sync(
-                    "InstallRemoteExtension", GLib.Variant("(s)", (uuid,)),
-                    0, 300000, None,  # user has 5 minutes to answer the dialog
-                ).unpack()[0]
-            except Exception as exc:
-                if "Timeout was reached" in str(exc):
-                    raise ExtensionError(
-                        f"nobody answered GNOME's dialog to install {uuid} in time") from exc
-                raise ExtensionError(f"Installing {uuid} failed: {exc}") from exc
-            if res == "cancelled":
-                raise ExtensionError(f"Installation of {uuid} was cancelled")
-            if res != "successful":
-                raise ExtensionError(f"Installing {uuid} returned '{res}'")
-            return
-        self._install_from_ego(uuid)
+    def install(self, uuid: str, progress: Progress | None = None) -> None:
+        """Download and unpack an extension. GNOME Shell loads it at the next login."""
+        if progress:
+            progress(f"Downloading Shell extension {uuid.split('@')[0]}…")
+        try:
+            self._install_from_ego(uuid)
+        except ExtensionError:
+            raise
+        except Exception as exc:
+            raise ExtensionError(f"Downloading {uuid} failed: {exc}") from exc
         self.needs_logout = True
 
     def _install_from_ego(self, uuid: str) -> None:
@@ -171,6 +163,13 @@ class ShellExtensions:
                 if name.startswith("/") or ".." in name.split("/"):
                     raise ExtensionError(f"unsafe path in {uuid} zip: {name}")
             z.extractall(dest)
+        schemas = dest / "schemas"
+        if schemas.is_dir() and not (schemas / "gschemas.compiled").exists():
+            import subprocess
+
+            tool = shutil.which("glib-compile-schemas")
+            if tool:
+                subprocess.run([tool, str(schemas)], check=False, capture_output=True)
 
     def ensure_installed(self, uuids: list[str], progress: Progress | None = None) -> None:
         installed = self.list()

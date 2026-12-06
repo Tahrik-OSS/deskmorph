@@ -395,7 +395,6 @@ class ApplyRestoreTests(TempHome):
         self.assertIn(profiles.CLASSIC_MENU, enabled)
         self.assertNotIn(profiles.APPS_MENU, enabled)
         self.assertNotIn(profiles.PLACES_MENU, enabled)
-        self.assertNotIn(profiles.APPS_MENU, ext.install_calls)
         self.assertNotIn(applier.MENU_LOGOUT_HINT, res.warnings)
         self.assertNotIn(applier.MENU_UPDATE_HINT, res.warnings)
 
@@ -431,11 +430,35 @@ class ApplyRestoreTests(TempHome):
         with self.assertRaises(ExtensionError):
             self.apply(ap, "cupertino")
 
-    def test_gmenu_not_needed_for_cupertino(self):
+    def test_libraries_of_all_looks_in_one_request(self):
         _, _, ap = self.make()
         self.gmenu = False
+        with mock.patch.object(sysdeps, "gnome_desktop_installed", lambda: False):
+            self.apply(ap, "cupertino")  # needs neither itself
+        self.sys_install.assert_called_once()
+        self.assertEqual(sorted(self.sys_install.call_args[0][0]),
+                         sorted([sysdeps.GMENU_PACKAGE, sysdeps.GNOME_DESKTOP_PACKAGE]))
+
+    def test_declined_libraries_are_not_asked_again(self):
+        _, _, ap = self.make()
+        self.gmenu = False
+        self.sys_install.side_effect = sysdeps.SysDepError("the installation was cancelled")
+        res = self.apply(ap, "luna")
+        self.assertTrue(any(applier.LIBS_RETRY_HINT in w for w in res.warnings))
+        self.apply(ap, "classic98")
+        self.sys_install.assert_called_once()
+        self.sys_install.side_effect = None
+        ap.install_system_libraries()  # the menu item asks again
+        self.assertEqual(self.sys_install.call_count, 2)
+
+    def test_extensions_of_all_looks_fetched_at_once(self):
+        _, ext, ap = self.make()
+        self.apply(ap, "luna")
+        for uuid in ("blur-my-shell@aunetx", "globalmenu@ShiroOSL.github.io", "ding@rastersoft.com"):
+            self.assertIn(uuid, ext.install_calls)
+        calls = len(ext.install_calls)
         self.apply(ap, "cupertino")
-        self.sys_install.assert_not_called()
+        self.assertEqual(len(ext.install_calls), calls)  # nothing new to fetch
 
     def test_start_menu_needs_logout_after_fresh_install(self):
         _, ext, ap = self.make()

@@ -9,6 +9,10 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- One-time setup: the first switch downloads the Shell extensions of every look and installs
+  the system libraries of every look in a single password prompt. After one logout, switching
+  looks needs no dialog, password or logout. The banner has a **Log Out** button, and the menu
+  has **Install system libraries** to retry a declined install.
 - DeskMorph Classic Menus, a bundled GNOME Shell extension with cascading submenus: a
   single-column Start menu with banner for Classic 98, a two-column Start menu with user
   header and "All Programs" for Luna, and Applications, Places and System menus for Human.
@@ -18,6 +22,8 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+- The password was asked again by `pkexec` when a PackageKit install failed; `pkexec` is now
+  only used when PackageKit is not installed.
 - Desktop icons: the GnomeDesktop 3 library that Desktop Icons NG needs is now installed on
   demand (gir1.2-gnomedesktop-3.0).
 - Title bars of X11 (XWayland) windows now follow the new look right away. Mutter's

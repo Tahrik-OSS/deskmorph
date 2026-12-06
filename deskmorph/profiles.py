@@ -279,6 +279,16 @@ def managed_keys() -> list[str]:
 
 
 # Whole extension settings directories DeskMorph rewrites per look.
+def all_extensions() -> list[str]:
+    """Every extension any look can use, including classic-menu fallbacks."""
+    seen: list[str] = []
+    for p in PROFILES:
+        for uuid in p.extensions + ([CLASSIC_MENU] if p.classic_menu else []):
+            if uuid not in seen:
+                seen.append(uuid)
+    return seen
+
+
 MANAGED_DIRS = [
     "/org/gnome/shell/extensions/ding/",
     "/org/gnome/shell/extensions/deskmorph-menu/",

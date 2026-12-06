@@ -140,6 +140,7 @@ class MainWindow(Adw.ApplicationWindow):
         menu.append("Download all looks (offline use)", "app.fetch-all")
         menu.append("Theme libadwaita apps", "app.gtk4-override")
         menu.append("Add quick switch to top bar", "app.quick-switch")
+        menu.append("Install system libraries", "app.install-libs")
         menu.append("System check", "app.doctor")
         menu.append("About DeskMorph", "app.about")
         mbtn = Gtk.MenuButton(icon_name="open-menu-symbolic", menu_model=menu)
@@ -147,7 +148,9 @@ class MainWindow(Adw.ApplicationWindow):
         header.pack_end(mbtn)
         view.add_top_bar(header)
 
-        self.banner = Adw.Banner(title="Log out and back in once to activate the new Shell extensions.")
+        self.banner = Adw.Banner(title="Log out and back in once to activate the new Shell extensions.",
+                                 button_label="Log Out")
+        self.banner.connect("button-clicked", lambda *_: _log_out())
         view.add_top_bar(self.banner)
 
         # Progress bar pinned to the bottom of the window, visible without scrolling.
@@ -307,10 +310,16 @@ class MainWindow(Adw.ApplicationWindow):
             if exc:
                 self.error(f"Could not apply {label}", exc)
                 return
+            logout_hints = (applier.SETUP_LOGOUT_HINT, applier.MENU_LOGOUT_HINT,
+                            applier.MENU_UPDATE_HINT)
             if res.needs_logout:
+                hint = next((w for w in res.warnings if w in logout_hints),
+                            "Log out and back in once to activate the new Shell extensions.")
+                self.banner.set_title(hint)
                 self.banner.set_revealed(True)
             for w in res.warnings:
-                self.toast(w, 8)
+                if w not in logout_hints:  # already shown in the banner
+                    self.toast(w, 8)
             self.ask_keep(label, previous)
 
         self._run(lambda: self._applier().apply(profile_id, variant), done)
@@ -393,6 +402,24 @@ class MainWindow(Adw.ApplicationWindow):
                 self.toast("All looks downloaded. Switching now works offline.")
 
         self._run(lambda: assets.fetch_all(self.progress), done)
+
+    def install_libraries(self) -> None:
+        if self.busy:
+            return
+        self.set_busy(True, "Installing system libraries (enter your password in the dialog)…")
+
+        def done(missing, exc):
+            self.set_busy(False)
+            if exc:
+                self.error("Could not install the system libraries", exc)
+            elif missing:
+                self.toast("System libraries installed. Log out and back in once to use them.", 8)
+                self.banner.set_title("Log out and back in once to load the new system libraries.")
+                self.banner.set_revealed(True)
+            else:
+                self.toast("All system libraries are already installed.")
+
+        self._run(lambda: self._applier().install_system_libraries(), done)
 
     def install_quick_switch(self) -> None:
         if self.busy:
@@ -480,6 +507,7 @@ class DeskMorphApp(Adw.Application):
         for name, cb in (("fetch-all", lambda *_: self.win.fetch_all()),
                          ("doctor", lambda *_: self.win.show_doctor()),
                          ("quick-switch", lambda *_: self.win.install_quick_switch()),
+                         ("install-libs", lambda *_: self.win.install_libraries()),
                          ("about", self.on_about)):
             a = Gio.SimpleAction.new(name, None)
             a.connect("activate", cb)
@@ -542,3 +570,14 @@ class DeskMorphApp(Adw.Application):
 def run_gui(argv: list[str]) -> int:
     app = DeskMorphApp()
     return app.run([sys.argv[0], *argv])
+
+
+def _log_out() -> None:
+    """Ask GNOME to log out (it shows its own confirmation dialog)."""
+    try:
+        bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+        bus.call("org.gnome.SessionManager", "/org/gnome/SessionManager",
+                 "org.gnome.SessionManager", "Logout", GLib.Variant("(u)", (0,)),
+                 None, Gio.DBusCallFlags.NONE, -1, None, None)
+    except GLib.Error as exc:
+        print(f"DeskMorph: could not log out: {exc.message}", file=sys.stderr)
