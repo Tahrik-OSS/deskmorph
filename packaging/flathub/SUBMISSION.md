@@ -7,7 +7,7 @@
    ```sh
    sudo apt install flatpak flatpak-builder
    flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-   flatpak install --user -y flathub org.flatpak.Builder org.gnome.Platform//48 org.gnome.Sdk//48
+   flatpak install --user -y flathub org.flatpak.Builder org.gnome.Platform//51 org.gnome.Sdk//51
    ```
 
 2. Build, install and lint the Flathub manifest locally:

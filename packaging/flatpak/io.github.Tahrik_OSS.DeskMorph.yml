@@ -4,7 +4,7 @@
 # extensions D-Bus API. Everything it writes stays inside your home folder.
 app-id: io.github.Tahrik_OSS.DeskMorph
 runtime: org.gnome.Platform
-runtime-version: '48'
+runtime-version: '51'
 sdk: org.gnome.Sdk
 command: deskmorph
 finish-args:

@@ -7,6 +7,19 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-06
+
+### Fixed
+
+- Flatpak: switching looks failed with "The name … was not provided by any .service files"
+  when a download took a while. GNOME's extension helper service quits when idle, and the
+  app kept calling the helper that had quit. Calls now always go to the service name, which
+  starts the helper again when needed.
+
+### Changed
+
+- The Flatpak now uses the GNOME 51 runtime. GNOME 48 is end-of-life on Flathub.
+
 ## [0.1.2] - 2026-12-06
 
 ### Added
@@ -57,7 +70,8 @@ First public release.
   quick-switch menu for the top bar.
 - Debian package and Flatpak manifest.
 
-[Unreleased]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Tahrik-OSS/deskmorph/releases/tag/v0.1.0

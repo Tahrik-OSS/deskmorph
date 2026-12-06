@@ -70,35 +70,47 @@ class ShellExtensions:
 
     def __init__(self, dconf: Dconf | None = None):
         self.dconf = dconf or Dconf()
+        # Calls always go to the well-known bus name, never to a cached unique name:
+        # org.gnome.Shell.Extensions is a helper service that D-Bus starts on demand
+        # and that quits when idle. Inside a Flatpak a proxy does not notice that,
+        # and its calls would go to the helper that already quit.
         self._proxy = None
+        self._shell_version: str | None = None
         try:
             from gi.repository import Gio
 
-            self._Gio = Gio
-            self._proxy = Gio.DBusProxy.new_for_bus_sync(
-                Gio.BusType.SESSION, Gio.DBusProxyFlags.NONE, None,
-                BUS_NAME, OBJ_PATH, BUS_NAME, None,
-            )
-            if self._proxy.get_name_owner() is None:
-                self._proxy = None
+            bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
+            self._proxy = bus
+            self._shell_version = self._get_property("ShellVersion")
         except Exception:
             self._proxy = None
         self.needs_logout = False
+
+    def _call(self, method: str, params=None, timeout: int = 10000):
+        from gi.repository import Gio
+
+        return self._proxy.call_sync(BUS_NAME, OBJ_PATH, BUS_NAME, method, params, None,
+                                     Gio.DBusCallFlags.NONE, timeout, None)
+
+    def _get_property(self, name: str):
+        from gi.repository import Gio, GLib
+
+        reply = self._proxy.call_sync(
+            BUS_NAME, OBJ_PATH, "org.freedesktop.DBus.Properties", "Get",
+            GLib.Variant("(ss)", (BUS_NAME, name)), None, Gio.DBusCallFlags.NONE, 10000, None)
+        return reply.unpack()[0]
 
     @property
     def available(self) -> bool:
         return self._proxy is not None
 
     def shell_version(self) -> str | None:
-        if not self._proxy:
-            return None
-        v = self._proxy.get_cached_property("ShellVersion")
-        return v.unpack() if v else None
+        return self._shell_version if self._proxy else None
 
     def list(self) -> dict[str, ExtInfo]:
         if not self._proxy:
             return self._list_from_disk()
-        result = self._proxy.call_sync("ListExtensions", None, 0, 10000, None).unpack()[0]
+        result = self._call("ListExtensions").unpack()[0]
         out = {}
         for uuid, info in result.items():
             out[uuid] = ExtInfo(
@@ -206,7 +218,7 @@ class ShellExtensions:
 
         for method in ("DisableExtension", "EnableExtension"):
             try:
-                self._proxy.call_sync(method, GLib.Variant("(s)", (uuid,)), 0, 10000, None)
+                self._call(method, GLib.Variant("(s)", (uuid,)))
             except Exception:
                 pass
 
@@ -220,8 +232,8 @@ class ShellExtensions:
         from gi.repository import GLib
 
         try:
-            return list(self._proxy.call_sync(
-                "GetExtensionErrors", GLib.Variant("(s)", (uuid,)), 0, 5000, None
+            return list(self._call(
+                "GetExtensionErrors", GLib.Variant("(s)", (uuid,)), 5000
             ).unpack()[0])
         except Exception:
             return []
