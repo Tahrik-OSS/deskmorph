@@ -131,6 +131,10 @@ def _stock_shell_css(variant: str = "light") -> str:
     the Shell resolves itself, so the text can be reused as-is."""
     from gi.repository import Gio
 
+    if not STOCK_SHELL_GRESOURCE.is_file():
+        raise FileNotFoundError(
+            f"GNOME Shell's stock theme ({STOCK_SHELL_GRESOURCE}) is missing. "
+            "Is GNOME Shell installed?")
     res = Gio.Resource.load(str(STOCK_SHELL_GRESOURCE))
     data = res.lookup_data(f"/org/gnome/shell/theme/gnome-shell-{variant}.css",
                            Gio.ResourceLookupFlags.NONE)

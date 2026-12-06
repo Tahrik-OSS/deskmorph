@@ -113,6 +113,9 @@ class TempHome(unittest.TestCase):
         self.sys_patches = [
             mock.patch.object(sysdeps, "gmenu_installed", lambda: self.gmenu),
             mock.patch.object(sysdeps, "install", self.sys_install),
+            # CI machines have no GNOME Shell, so no stock Shell stylesheet.
+            mock.patch.object(applier, "_stock_shell_css",
+                              lambda variant="light": "/* stock GNOME Shell */\n"),
         ]
         for patch in self.sys_patches:
             patch.start()
