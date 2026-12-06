@@ -6,12 +6,19 @@
     <linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f6b24a"/><stop offset="1" stop-color="#e2602b"/>
     </linearGradient>
+    <clipPath id="back"><rect x="12" y="14" width="78" height="60" rx="10"/></clipPath>
+    <clipPath id="front"><rect x="38" y="52" width="78" height="60" rx="10"/></clipPath>
   </defs>
-  <rect x="10" y="18" width="78" height="60" rx="10" fill="url(#a)"/>
-  <rect x="10" y="66" width="78" height="12" rx="0" fill="#000" fill-opacity=".25"/>
-  <rect x="40" y="50" width="78" height="60" rx="10" fill="url(#b)"/>
-  <rect x="40" y="50" width="78" height="12" rx="0" fill="#fff" fill-opacity=".35"/>
-  <circle cx="50" cy="56" r="3" fill="#fff"/><circle cx="59" cy="56" r="3" fill="#fff"/>
-  <path d="M64 30 a22 22 0 0 1 22 16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-  <path d="M82 40 l5 8 8 -5" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- back window -->
+  <rect x="12" y="14" width="78" height="60" rx="10" fill="url(#a)"/>
+  <rect x="12" y="14" width="78" height="12" fill="#fff" fill-opacity=".25" clip-path="url(#back)"/>
+  <circle cx="22" cy="20" r="2.5" fill="#fff"/><circle cx="30" cy="20" r="2.5" fill="#fff"/>
+  <!-- morph arrow, entirely on the visible part of the back window -->
+  <path d="M28 44 Q50 30 70 41" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+  <path d="M61 43 L72 42 L67 32" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- front window with a soft shadow -->
+  <rect x="40" y="55" width="78" height="60" rx="10" fill="#000" fill-opacity=".18"/>
+  <rect x="38" y="52" width="78" height="60" rx="10" fill="url(#b)"/>
+  <rect x="38" y="52" width="78" height="12" fill="#fff" fill-opacity=".35" clip-path="url(#front)"/>
+  <circle cx="48" cy="58" r="2.5" fill="#fff"/><circle cx="56" cy="58" r="2.5" fill="#fff"/>
 </svg>

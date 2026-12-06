@@ -60,8 +60,8 @@
     <internet>first-run</internet>
   </requires>
   <releases>
-    <release version="0.1.0" date="2026-12-05">
-      <description><p>First release.</p></description>
+    <release version="0.1.0" date="2026-12-06">
+      <description><p>First public release: five complete desktop looks with matching panels, menus, title bars and desktop icons, and one-click restore of your original desktop.</p></description>
     </release>
   </releases>
 </component>
