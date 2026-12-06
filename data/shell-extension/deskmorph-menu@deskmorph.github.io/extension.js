@@ -22,7 +22,7 @@ import {Extension, gettext as _} from 'resource:///org/gnome/shell/extensions/ex
 
 const HOVER_DELAY_MS = 180;
 const MAX_RECENT = 12;
-const DESKMORPH_APP = 'io.github.deskmorph.DeskMorph.desktop';
+const DESKMORPH_APP = 'io.github.Tahrik_OSS.DeskMorph.desktop';
 
 // ------------------------------------------------------------------ helpers
 

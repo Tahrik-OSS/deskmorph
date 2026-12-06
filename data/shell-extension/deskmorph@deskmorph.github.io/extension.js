@@ -10,7 +10,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 
-const APP_ID = 'io.github.deskmorph.DeskMorph';
+const APP_ID = 'io.github.Tahrik_OSS.DeskMorph';
 
 const LOOKS = [
     ['cupertino', 'Cupertino'],

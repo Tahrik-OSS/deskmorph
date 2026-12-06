@@ -6,13 +6,21 @@ set -eu
 SRC="$(cd "$(dirname "$0")" && pwd)"
 PREFIX="${PREFIX:-$HOME/.local}"
 LIB="$PREFIX/lib/deskmorph"
-APP_ID=io.github.deskmorph.DeskMorph
+APP_ID=io.github.Tahrik_OSS.DeskMorph
+OLD_APP_ID=io.github.deskmorph.DeskMorph   # app ID of 0.1.0
+
+remove_old_id() {
+  rm -f "$PREFIX/share/applications/$OLD_APP_ID.desktop" \
+    "$PREFIX/share/icons/hicolor/scalable/apps/$OLD_APP_ID.svg" \
+    "$PREFIX/share/metainfo/$OLD_APP_ID.metainfo.xml"
+}
 
 if [ "${1:-}" = "--uninstall" ]; then
   rm -rf "$LIB" "$PREFIX/bin/deskmorph" \
     "$PREFIX/share/applications/$APP_ID.desktop" \
     "$PREFIX/share/icons/hicolor/scalable/apps/$APP_ID.svg" \
     "$PREFIX/share/metainfo/$APP_ID.metainfo.xml"
+  remove_old_id
   echo "DeskMorph removed. Run 'deskmorph restore' first if you want your original look back."
   exit 0
 fi
@@ -26,6 +34,7 @@ python3 -c 'import gi; gi.require_version("Gtk","4.0"); gi.require_version("Adw"
 }
 
 rm -rf "$LIB"
+remove_old_id
 mkdir -p "$LIB" "$PREFIX/bin" "$PREFIX/share/applications" \
   "$PREFIX/share/icons/hicolor/scalable/apps" "$PREFIX/share/metainfo"
 cp -r "$SRC/deskmorph" "$SRC/data" "$LIB/"

@@ -6,7 +6,7 @@ VERSION="$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import deskm
 OUT="${1:-$ROOT/dist}"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
-APP_ID=io.github.deskmorph.DeskMorph
+APP_ID=io.github.Tahrik_OSS.DeskMorph
 
 mkdir -p "$STAGE/DEBIAN" "$STAGE/usr/share/deskmorph" "$STAGE/usr/bin" \
   "$STAGE/usr/share/applications" "$STAGE/usr/share/icons/hicolor/scalable/apps" \

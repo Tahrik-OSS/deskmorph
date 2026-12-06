@@ -32,9 +32,9 @@ jobs:
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Validate desktop entry
-        run: desktop-file-validate data/io.github.deskmorph.DeskMorph.desktop
+        run: desktop-file-validate data/io.github.Tahrik_OSS.DeskMorph.desktop
       - name: Validate AppStream metadata
-        run: appstreamcli validate --no-net data/io.github.deskmorph.DeskMorph.metainfo.xml
+        run: appstreamcli validate --no-net data/io.github.Tahrik_OSS.DeskMorph.metainfo.xml
 
   deb:
     runs-on: ubuntu-latest

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.deskmorph.DeskMorph</id>
+  <id>io.github.Tahrik_OSS.DeskMorph</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
   <name>DeskMorph</name>
@@ -47,12 +47,15 @@
       <image>https://raw.githubusercontent.com/Tahrik-OSS/deskmorph/main/data/previews/human.png</image>
     </screenshot>
   </screenshots>
-  <launchable type="desktop-id">io.github.deskmorph.DeskMorph.desktop</launchable>
+  <replaces>
+    <id>io.github.deskmorph.DeskMorph</id>
+  </replaces>
+  <launchable type="desktop-id">io.github.Tahrik_OSS.DeskMorph.desktop</launchable>
   <url type="homepage">https://github.com/Tahrik-OSS/deskmorph</url>
   <url type="bugtracker">https://github.com/Tahrik-OSS/deskmorph/issues</url>
   <url type="vcs-browser">https://github.com/Tahrik-OSS/deskmorph</url>
   <url type="contribute">https://github.com/Tahrik-OSS/deskmorph/blob/main/CONTRIBUTING.md</url>
-  <developer id="io.github.deskmorph">
+  <developer id="io.github.tahrik_oss">
     <name>Tahrik Studio</name>
   </developer>
   <content_rating type="oars-1.1"/>
@@ -60,6 +63,9 @@
     <internet>first-run</internet>
   </requires>
   <releases>
+    <release version="0.1.1" date="2026-12-06">
+      <description><p>New app ID io.github.Tahrik_OSS.DeskMorph, as required for Flathub.</p></description>
+    </release>
     <release version="0.1.0" date="2026-12-06">
       <description><p>First public release: five complete desktop looks with matching panels, menus, title bars and desktop icons, and one-click restore of your original desktop.</p></description>
     </release>

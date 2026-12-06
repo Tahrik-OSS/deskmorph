@@ -7,6 +7,15 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-06
+
+### Changed
+
+- The app ID is now `io.github.Tahrik_OSS.DeskMorph`, matching the GitHub organisation that
+  hosts the project, as Flathub requires. The Debian package name stays `deskmorph`.
+  Upgrading the package or re-running `install.sh` removes the files of the old ID
+  (`io.github.deskmorph.DeskMorph`). Your saved original desktop and settings are kept.
+
 ## [0.1.0] - 2026-12-06
 
 First public release.
@@ -33,5 +42,6 @@ First public release.
   quick-switch menu for the top bar.
 - Debian package and Flatpak manifest.
 
-[Unreleased]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Tahrik-OSS/deskmorph/releases/tag/v0.1.0

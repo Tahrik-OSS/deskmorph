@@ -1,8 +1,8 @@
-# Flatpak manifest. Build: flatpak-builder --user --install build packaging/flatpak/io.github.deskmorph.DeskMorph.yml
+# Flatpak manifest. Build: flatpak-builder --user --install build packaging/flatpak/io.github.Tahrik_OSS.DeskMorph.yml
 # DeskMorph changes host desktop settings, so it needs wide permissions:
 # host dconf, the per-user theme/icon/font/extension folders and the Shell
 # extensions D-Bus API. Everything it writes stays inside your home folder.
-app-id: io.github.deskmorph.DeskMorph
+app-id: io.github.Tahrik_OSS.DeskMorph
 runtime: org.gnome.Platform
 runtime-version: '48'
 sdk: org.gnome.Sdk
@@ -56,9 +56,9 @@ modules:
       - mkdir -p /app/share/deskmorph /app/bin
       - cp -r deskmorph data /app/share/deskmorph/
       - install -Dm755 bin/deskmorph /app/bin/deskmorph
-      - install -Dm644 data/io.github.deskmorph.DeskMorph.desktop -t /app/share/applications
-      - install -Dm644 data/io.github.deskmorph.DeskMorph.svg -t /app/share/icons/hicolor/scalable/apps
-      - install -Dm644 data/io.github.deskmorph.DeskMorph.metainfo.xml -t /app/share/metainfo
+      - install -Dm644 data/io.github.Tahrik_OSS.DeskMorph.desktop -t /app/share/applications
+      - install -Dm644 data/io.github.Tahrik_OSS.DeskMorph.svg -t /app/share/icons/hicolor/scalable/apps
+      - install -Dm644 data/io.github.Tahrik_OSS.DeskMorph.metainfo.xml -t /app/share/metainfo
     sources:
       - type: dir
         path: ../..

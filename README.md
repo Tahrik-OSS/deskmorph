@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="data/io.github.deskmorph.DeskMorph.svg" width="112" alt="DeskMorph logo">
+<img src="data/io.github.Tahrik_OSS.DeskMorph.svg" width="112" alt="DeskMorph logo">
 
 # DeskMorph: one-click desktop theme and layout switcher for GNOME
 
@@ -110,7 +110,7 @@ sudo apt install ./dist/deskmorph_*_all.deb
 ### Flatpak
 
 ```sh
-flatpak-builder --user --install build packaging/flatpak/io.github.deskmorph.DeskMorph.yml
+flatpak-builder --user --install build packaging/flatpak/io.github.Tahrik_OSS.DeskMorph.yml
 ```
 
 The Flatpak needs wide permissions (host dconf, theme, icon and font folders, the Shell
