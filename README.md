@@ -43,9 +43,9 @@ reverse at any moment.
 
 | | |
 |:---:|:---:|
-| <img src="data/previews/cupertino.svg" width="400" alt="Cupertino: macOS-style GNOME layout with global menu bar and dock"><br>**Cupertino** (light/dark), a macOS-inspired look: global menu bar (File, Edit, View…), centred dock, window buttons on the left. | <img src="data/previews/redmond11.svg" width="400" alt="Redmond 11: Windows 11-style GNOME layout with centred taskbar"><br>**Redmond 11** (light/dark), a Windows 11-inspired look: centred taskbar, start menu, tray and clock on the right. |
-| <img src="data/previews/luna.svg" width="400" alt="Luna: Windows XP-style GNOME layout with blue taskbar"><br>**Luna**, a Windows XP-inspired look: blue taskbar, green start button, window titles on the taskbar. | <img src="data/previews/classic98.svg" width="400" alt="Classic 98: Windows 98-style GNOME layout with grey taskbar"><br>**Classic 98**, a Windows 98-inspired look: grey bevelled taskbar, classic Start menu, teal desktop and retro sounds. |
-| <img src="data/previews/human.svg" width="400" alt="Human: classic Ubuntu GNOME 2 layout with two panels"><br>**Human**, inspired by Ubuntu 8.04–9.10: beige top panel with Applications and Places menus, window list at the bottom. | <img src="data/previews/original.svg" width="400" alt="Original GNOME layout"><br>**My Original Layout**: your own desktop, restored exactly as it was before the first switch. |
+| <img src="data/previews/cupertino.png" width="400" alt="Cupertino: macOS-style GNOME layout with global menu bar and dock"><br>**Cupertino** (light/dark), a macOS-inspired look: global menu bar (File, Edit, View…), centred dock, window buttons on the left. | <img src="data/previews/redmond11.png" width="400" alt="Redmond 11: Windows 11-style GNOME layout with centred taskbar"><br>**Redmond 11** (light/dark), a Windows 11-inspired look: centred taskbar, start menu, tray and clock on the right. |
+| <img src="data/previews/luna.png" width="400" alt="Luna: Windows XP-style GNOME layout with blue taskbar"><br>**Luna**, a Windows XP-inspired look: blue taskbar, green start button, window titles on the taskbar. | <img src="data/previews/classic98.png" width="400" alt="Classic 98: Windows 98-style GNOME layout with grey taskbar"><br>**Classic 98**, a Windows 98-inspired look: grey bevelled taskbar, classic Start menu, teal desktop and retro sounds. |
+| <img src="data/previews/human.png" width="400" alt="Human: classic Ubuntu GNOME 2 layout with two panels"><br>**Human**, inspired by Ubuntu 8.04–9.10: beige top panel with Applications and Places menus, window list at the bottom. | <img src="data/previews/original.png" width="400" alt="Original GNOME layout"><br>**My Original Layout**: your own desktop, restored exactly as it was before the first switch. |
 
 > [!NOTE]
 > DeskMorph is not affiliated with Apple, Microsoft or Canonical. All looks are built from
@@ -233,7 +233,8 @@ Linux users find it. Sharing a screenshot of your favourite look also helps a lo
 | Windows XP GTK theme and icons | GPL-3.0 | B00merang Project |
 | Chicago95 | GPL-3.0 / MIT | grassmunk |
 | GNOME-Colors Human icons, DMZ cursors, Inter font | GPL-2.0 / CC-BY-SA / OFL | Debian packages |
-| Human-Classic theme, wallpapers, start icons, previews | GPL-3.0 / CC0 | DeskMorph |
+| Human-Classic theme, wallpapers, start icons | GPL-3.0 / CC0 | DeskMorph |
+| Preview screenshots | Contain the themes, icons and wallpapers above under their own licences | DeskMorph |
 
 Thanks to the authors of Dash to Dock, Dash to Panel, ArcMenu, Blur my Shell, Global Menu,
 Just Perfection, Desktop Icons NG and the GNOME Shell extensions project.

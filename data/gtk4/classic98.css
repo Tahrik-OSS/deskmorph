@@ -34,10 +34,12 @@
   --window-radius: 0px;
 }
 
-headerbar { background-image: linear-gradient(to bottom, #000080, #1084d0); color: #ffffff; }
-headerbar:backdrop { background-image: none; }
-headerbar { background-image: linear-gradient(to right, #000080, #1084d0); }
-headerbar:backdrop { background-image: linear-gradient(to right, #808080, #b5b5b5); }
+/* The title bar gradient is painted on the toolbar view's top bar when there is one:
+ * apps such as Files pad the header bar inside it, and painting only the header bar
+ * left a light strip above and below it. */
+headerbar, toolbarview > .top-bar { background-image: linear-gradient(to right, #000080, #1084d0); color: #ffffff; }
+headerbar:backdrop, toolbarview > .top-bar:backdrop { background-image: linear-gradient(to right, #808080, #b5b5b5); }
+toolbarview > .top-bar headerbar, toolbarview > .top-bar headerbar:backdrop { background: none; box-shadow: none; }
 button, entry, .card, popover > contents, window, list, row, switch, checkbutton check {
   border-radius: 0;
 }

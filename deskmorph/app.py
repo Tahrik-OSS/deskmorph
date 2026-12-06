@@ -122,7 +122,7 @@ def _aspect(picture: Gtk.Picture) -> Gtk.Widget:
 
 
 def _preview_path(profile_id: str):
-    return paths.app_data_dir() / "previews" / f"{profile_id}.svg"
+    return paths.app_data_dir() / "previews" / f"{profile_id}.png"
 
 
 class MainWindow(Adw.ApplicationWindow):

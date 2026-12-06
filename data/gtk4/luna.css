@@ -34,11 +34,14 @@
   --window-radius: 8px;
 }
 
-headerbar { background-image: linear-gradient(to bottom, #3c8cf3, #0054e3); color: #ffffff; }
+/* The title bar gradient is painted on the toolbar view's top bar when there is one:
+ * apps such as Files pad the header bar inside it, and painting only the header bar
+ * left a light strip above and below it. The window clips the top corners. */
+headerbar, toolbarview > .top-bar { background-image: linear-gradient(to bottom, #3c8cf3, #0054e3); color: #ffffff; }
 /* XP draws inactive title bars in pale blue, not in the window colour */
-headerbar:backdrop { background-image: linear-gradient(to bottom, #a6c0f0, #7b9fe3); color: #e3ebfa; }
+headerbar:backdrop, toolbarview > .top-bar:backdrop { background-image: linear-gradient(to bottom, #a6c0f0, #7b9fe3); color: #e3ebfa; }
+toolbarview > .top-bar headerbar, toolbarview > .top-bar headerbar:backdrop { background: none; box-shadow: none; }
 headerbar:backdrop .title { color: #e3ebfa; text-shadow: none; }
-headerbar { border-radius: 8px 8px 0 0; }
 button.suggested-action { background-image: linear-gradient(to bottom, #5fbf5f, #2e8b2e); color: #ffffff; }
 
 /* ---- XP Luna controls ---- */

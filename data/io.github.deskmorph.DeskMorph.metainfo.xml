@@ -25,6 +25,28 @@
       Apple, Microsoft or Canonical.
     </p>
   </description>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Luna: blue taskbar and two-column start menu</caption>
+      <image>https://raw.githubusercontent.com/Tahrik-OSS/deskmorph/main/data/previews/luna.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Cupertino: top menu bar and dock</caption>
+      <image>https://raw.githubusercontent.com/Tahrik-OSS/deskmorph/main/data/previews/cupertino.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Redmond 11: centered taskbar and start menu</caption>
+      <image>https://raw.githubusercontent.com/Tahrik-OSS/deskmorph/main/data/previews/redmond11.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Classic 98: cascading Start menu</caption>
+      <image>https://raw.githubusercontent.com/Tahrik-OSS/deskmorph/main/data/previews/classic98.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Human: GNOME 2 Applications, Places and System menus</caption>
+      <image>https://raw.githubusercontent.com/Tahrik-OSS/deskmorph/main/data/previews/human.png</image>
+    </screenshot>
+  </screenshots>
   <launchable type="desktop-id">io.github.deskmorph.DeskMorph.desktop</launchable>
   <url type="homepage">https://github.com/Tahrik-OSS/deskmorph</url>
   <url type="bugtracker">https://github.com/Tahrik-OSS/deskmorph/issues</url>

@@ -20,8 +20,17 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Desktop icons in every look through Desktop Icons NG: home folder and Recycle Bin in
   Luna and Classic 98, Recycle Bin in Redmond 11, drives in Cupertino and Human.
 
+### Changed
+
+- The look cards and the README now show real screenshots of each look instead of
+  drawn sketches.
+
 ### Fixed
 
+- Title bars of libadwaita apps with a sidebar, such as Files, were misaligned in Luna,
+  Classic 98 and Human: the content pane title bar sat lower than the sidebar title bar
+  with a light strip above it. The title bar is now painted on the whole top bar.
+- DeskMorph Classic Menus now close when you click outside the menu.
 - The password was asked again by `pkexec` when a PackageKit install failed; `pkexec` is now
   only used when PackageKit is not installed.
 - Desktop icons: the GnomeDesktop 3 library that Desktop Icons NG needs is now installed on

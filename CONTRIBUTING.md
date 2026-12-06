@@ -50,7 +50,7 @@ or Super+Shift+R.
 | `data/dconf/<gnome-major>/` | Generated layout settings per look |
 | `data/shell/`, `data/gtk4/` | DeskMorph's Shell and libadwaita styling per look |
 | `tools/gen_layouts.py` | Generates the layout `.ini` files |
-| `tools/gen_previews.py` | Generates the preview sketches |
+| `data/previews/` | Screenshots of each look (1366×768), taken in a nested GNOME Shell with neutral user data |
 | `packaging/` | Debian package and Flatpak manifest |
 | `tests/` | Unit tests |
 

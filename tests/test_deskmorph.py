@@ -139,14 +139,14 @@ class DataTests(unittest.TestCase):
             for a in p.assets:
                 self.assertIn(a, manifest, f"{p.id}: unknown asset {a}")
             self.assertTrue(applier.layout_file(p.layout, "48").is_file())
-            self.assertTrue((ROOT / "data" / "previews" / f"{p.id}.svg").is_file())
+            self.assertTrue((ROOT / "data" / "previews" / f"{p.id}.png").is_file())
             self.assertIn(USER_THEME, p.extensions)
             for v in p.variants:
                 if v.gtk4 and v.gtk4.startswith("bundled:"):
                     self.assertTrue((ROOT / "data" / "gtk4" / v.gtk4.split(":", 1)[1]).is_file())
                 for key in p.settings_for(v.id):
                     self.assertIn(key, profiles.managed_keys())
-        self.assertTrue((ROOT / "data" / "previews" / "original.svg").is_file())
+        self.assertTrue((ROOT / "data" / "previews" / "original.png").is_file())
 
     def test_layout_extensions_are_managed(self):
         for p in profiles.PROFILES:

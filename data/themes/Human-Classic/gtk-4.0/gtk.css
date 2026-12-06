@@ -34,10 +34,13 @@
   --dialog-bg-color: #efebe7;
 }
 
-headerbar {
+/* The title bar is painted on the toolbar view's top bar when there is one: apps
+ * such as Files pad the header bar inside it, and painting only the header bar left
+ * a light strip above and below it. */
+headerbar, toolbarview > .top-bar {
   background-image: linear-gradient(to bottom, #c99a5c, #9c6b37);
 }
-headerbar:backdrop {
+headerbar:backdrop, toolbarview > .top-bar:backdrop {
   background-image: linear-gradient(to bottom, #d9bd98, #bf9a6e);
 }
 
@@ -72,9 +75,14 @@ button.destructive-action, button.destructive-action:not(.flat) {
 }
 
 /* title bar: glossy brown with bevelled buttons, like Human 8.04 */
-headerbar {
+headerbar, toolbarview > .top-bar {
   border-bottom: 1px solid #6f4b25;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.3);
+}
+toolbarview > .top-bar headerbar, toolbarview > .top-bar headerbar:backdrop {
+  background: none;
+  border-bottom: none;
+  box-shadow: none;
 }
 headerbar button:not(.suggested-action):not(.destructive-action),
 headerbar windowcontrols button {
