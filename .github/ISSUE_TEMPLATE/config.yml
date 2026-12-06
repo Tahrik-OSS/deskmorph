@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Tahrik-OSS/deskmorph/security/advisories/new
+    about: Please report security problems privately.
+  - name: Open-source news and Linux guides
+    url: https://opensourcefeed.org
+    about: Read about DeskMorph and other free software on OpenSourceFeed.

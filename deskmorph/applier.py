@@ -1,0 +1,443 @@
+"""Apply a look: assets, extensions, layout, settings, libadwaita override."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import shutil
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable
+
+from . import assets, backup, keybinding, paths, profiles, sysdeps
+from .dconf import Dconf
+from .extensions import (
+    COMPANION,
+    LAYOUT_EXTENSIONS,
+    USER_THEME,
+    ExtensionError,
+    ShellExtensions,
+    shell_version,
+)
+
+Progress = Callable[[str], None]
+
+
+@dataclass
+class Result:
+    profile: str
+    variant: str
+    needs_logout: bool = False
+    warnings: list[str] = field(default_factory=list)
+
+
+ARCMENU = "arcmenu@arcmenu.com"
+DASH_TO_PANEL = "dash-to-panel@jderose9.github.com"
+GMENU_HINT = ("The start menu needs the system library gir1.2-gmenu-3.0, which could not "
+              "be installed. Apply this look again to retry. Until then the taskbar uses "
+              "the Apps button as its start button.")
+GMENU_LOGOUT_HINT = ("The start menu library was installed, but GNOME Shell has to load it "
+                     "once more. Log out and back in to get the start menu. Until then the "
+                     "taskbar uses the Apps button as its start button.")
+
+
+def _terminal() -> str:
+    for exe in ("kgx", "gnome-terminal", "ptyxis", "x-terminal-emulator", "xterm"):
+        if shutil.which(exe):
+            return exe
+    return "gnome-terminal"
+
+
+def _subs() -> dict[str, str]:
+    return {
+        "{backgrounds}": str(paths.backgrounds_dir()),
+        "{state}": str(paths.state_dir()),
+        "{icons}": str(paths.icons_dir()),
+        "{themes}": str(paths.themes_dir()),
+        "{terminal}": _terminal(),
+    }
+
+
+def show_apps_button_as_start(dconf: Dconf) -> None:
+    """Make Dash to Panel's own Apps button the start button (first, visible).
+    Used when ArcMenu cannot load, so the taskbar always has an app menu."""
+    key = "/org/gnome/shell/extensions/dash-to-panel/panel-element-positions"
+    raw = dconf.read(key)
+    if not raw:
+        return
+    import ast
+
+    data = json.loads(ast.literal_eval(raw))
+    for elements in data.values():
+        btn = next((e for e in elements if e["element"] == "showAppsButton"), None)
+        if btn is None:
+            continue
+        btn["visible"] = True
+        # sit right before the taskbar, sharing its position (left or centred)
+        elements.remove(btn)
+        task_i = next(i for i, e in enumerate(elements) if e["element"] == "taskbar")
+        btn["position"] = elements[task_i]["position"]
+        elements.insert(task_i, btn)
+    from .dconf import gv_str
+
+    dconf.write(key, gv_str(json.dumps(data, separators=(",", ":"))))
+
+
+def substitute(text: str) -> str:
+    for k, v in _subs().items():
+        text = text.replace(k, v)
+    return text
+
+
+def layout_file(layout: str, version: str, data_dir: Path | None = None) -> Path:
+    """Pick data/dconf/<major>/<layout>.ini for the running GNOME version,
+    falling back to the closest older one, then the closest newer one."""
+    data_dir = data_dir or paths.app_data_dir()
+    root = data_dir / "dconf"
+    try:
+        major = int(version.split(".")[0])
+    except ValueError:
+        major = 48
+    available = sorted(int(p.name) for p in root.iterdir() if p.name.isdigit()
+                       and (p / f"{layout}.ini").is_file())
+    if not available:
+        raise FileNotFoundError(f"No layout file for {layout}")
+    older = [v for v in available if v <= major]
+    pick = older[-1] if older else available[0]
+    return root / str(pick) / f"{layout}.ini"
+
+
+def split_ini_by_dir(text: str) -> dict[str, str]:
+    """Split a layout ini whose sections are extension names (e.g. [dash-to-panel])
+    into per-directory dumps loadable with `dconf load <dir>`."""
+    from .dconf import format_dump, parse_dump
+
+    out: dict[str, str] = {}
+    for section, items in parse_dump(text).items():
+        ext, _, sub = section.partition("/")
+        path = f"/org/gnome/shell/extensions/{ext}/"
+        out.setdefault(path, "")
+        out[path] += format_dump({sub or "/": items})
+    return out
+
+
+STOCK_SHELL_GRESOURCE = Path("/usr/share/gnome-shell/gnome-shell-theme.gresource")
+
+
+def _stock_shell_css(variant: str = "light") -> str:
+    """The stock GNOME Shell stylesheet. Its asset urls are resource:// paths that
+    the Shell resolves itself, so the text can be reused as-is."""
+    from gi.repository import Gio
+
+    res = Gio.Resource.load(str(STOCK_SHELL_GRESOURCE))
+    data = res.lookup_data(f"/org/gnome/shell/theme/gnome-shell-{variant}.css",
+                           Gio.ResourceLookupFlags.NONE)
+    return data.get_data().decode()
+
+
+def build_shell_overlay(profile_id: str, upstream: str, data_dir: Path | None = None) -> str | None:
+    """Build ~/.local/share/themes/DeskMorph-<look>-<theme>/gnome-shell as ONE
+    self-contained stylesheet: the upstream Shell theme (or the stock GNOME
+    light theme when the upstream has none, or only an outdated one) followed
+    by DeskMorph's per-look CSS.
+    GNOME Shell does not follow @import, so nothing is imported.
+    Returns the new theme name, or None if the look has no overlay."""
+    data_dir = data_dir or paths.app_data_dir()
+    overlay = data_dir / "shell" / f"{profile_id}.css"
+    if not overlay.is_file():
+        return None
+    name = f"DeskMorph-{profile_id}-{upstream.replace(' ', '-')}"
+    dest = paths.themes_dir() / name / "gnome-shell"
+    if dest.exists():
+        shutil.rmtree(dest)
+    up_dir = paths.themes_dir() / upstream / "gnome-shell"
+    if _modern_shell_theme(up_dir / "gnome-shell.css"):
+        shutil.copytree(up_dir, dest, symlinks=True)
+        base = (dest / "gnome-shell.css").read_text(errors="replace")
+        (dest / "gnome-shell.css").unlink()  # may be a symlink into the upstream theme
+    else:
+        dest.mkdir(parents=True)
+        base = _stock_shell_css("light")
+    css = _hash_image_urls(substitute(overlay.read_text()), dest / "deskmorph")
+    (dest / "gnome-shell.css").write_text(
+        f"/* Generated by DeskMorph: {upstream or 'GNOME'} Shell theme + DeskMorph look styling. */\n"
+        + base + "\n\n/* ===== DeskMorph ===== */\n" + css)
+    return name
+
+
+def _modern_shell_theme(css: Path) -> bool:
+    """True if the stylesheet is made for GNOME Shell 43 or newer. Some
+    upstream themes ship a Cinnamon or GNOME 3 stylesheet in gnome-shell/;
+    its generic rules break Dash to Panel sizing and leave quick settings,
+    the overview and menus unstyled, so the stock theme is used instead."""
+    try:
+        text = css.read_text(errors="replace")
+    except OSError:
+        return False
+    return ".quick-settings" in text and "cinnamon" not in text.lower()
+
+
+_URL_RE = re.compile(r'url\("([^"]+)"\)')
+
+
+def _hash_image_urls(css: str, asset_dir: Path) -> str:
+    """Copy every image the overlay uses next to the stylesheet under a name
+    containing its content hash. GNOME Shell caches images by path for the
+    whole session, so a changed image under the same name would never show."""
+    def repl(m: re.Match) -> str:
+        src = Path(m.group(1))
+        if not src.is_absolute() or not src.is_file():
+            return m.group(0)
+        digest = hashlib.sha256(src.read_bytes()).hexdigest()[:10]
+        asset_dir.mkdir(parents=True, exist_ok=True)
+        dst = asset_dir / f"{src.stem}-{digest}{src.suffix}"
+        if not dst.exists():
+            shutil.copyfile(src, dst)
+        return f'url("{dst}")'
+    return _URL_RE.sub(repl, css)
+
+
+def apply_gtk4(spec: str | None, data_dir: Path | None = None) -> None:
+    """Install the libadwaita override into ~/.config/gtk-4.0 (copied, not linked,
+    so it also works from inside a Flatpak)."""
+    backup.clear_gtk4_override()
+    if not spec:
+        return
+    data_dir = data_dir or paths.app_data_dir()
+    cfg = paths.gtk4_config_dir()
+    cfg.mkdir(parents=True, exist_ok=True)
+    kind, _, name = spec.partition(":")
+    if kind == "theme":
+        src = paths.themes_dir() / name / "gtk-4.0"
+        if not src.is_dir():
+            return
+        if (src / "gtk.gresource").is_file():
+            # Some themes (WhiteSur) ship stub CSS importing resource:///…;
+            # GTK only loads that bundle for themes selected by name, so unpack it.
+            src = _unpack_gresource(src / "gtk.gresource")
+        for entry in backup.GTK4_ENTRIES:
+            s = src / entry
+            if s.is_dir():
+                shutil.copytree(s, cfg / entry, symlinks=False)
+            elif s.is_file():
+                shutil.copy2(s, cfg / entry)
+        if not (cfg / "gtk-dark.css").exists() and (cfg / "gtk.css").exists():
+            shutil.copy2(cfg / "gtk.css", cfg / "gtk-dark.css")
+    elif kind == "bundled":
+        css = data_dir / "gtk4" / name
+        shutil.copy2(css, cfg / "gtk.css")
+        shutil.copy2(css, cfg / "gtk-dark.css")
+
+
+def _unpack_gresource(bundle: Path) -> Path:
+    from gi.repository import Gio
+
+    res = Gio.Resource.load(str(bundle))
+    out = paths.cache_dir() / "gtk4-unpacked" / bundle.parent.parent.name
+    if out.exists():
+        shutil.rmtree(out)
+    prefix = "/org/gnome/theme/"
+
+    def walk(path: str) -> None:
+        for child in res.enumerate_children(path, Gio.ResourceLookupFlags.NONE):
+            full = path + child
+            if child.endswith("/"):
+                walk(full)
+            else:
+                dest = out / full[len(prefix):]
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(res.lookup_data(full, Gio.ResourceLookupFlags.NONE).get_data())
+
+    walk(prefix)
+    return out
+
+
+def current() -> dict | None:
+    f = paths.state_dir() / "current.json"
+    try:
+        return json.loads(f.read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _set_current(value: dict | None) -> None:
+    f = paths.state_dir() / "current.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    if value is None:
+        f.unlink(missing_ok=True)
+    else:
+        f.write_text(json.dumps(value))
+
+
+def settings() -> dict:
+    f = paths.state_dir() / "settings.json"
+    try:
+        return json.loads(f.read_text())
+    except (OSError, ValueError):
+        return {"gtk4_override": True}
+
+
+def save_settings(value: dict) -> None:
+    f = paths.state_dir() / "settings.json"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(value))
+
+
+class Applier:
+    def __init__(self, dconf: Dconf | None = None, ext: ShellExtensions | None = None,
+                 progress: Progress | None = None):
+        self.dconf = dconf or Dconf()
+        self.ext = ext or ShellExtensions(self.dconf)
+        self.progress = progress or (lambda msg: None)
+
+    # -------------------------------------------------------------- apply
+
+    def apply(self, profile_id: str, variant: str | None = None,
+              gtk4_override: bool | None = None) -> Result:
+        profile = profiles.get(profile_id)
+        var = profile.variant(variant)
+        if gtk4_override is None:
+            gtk4_override = settings().get("gtk4_override", True)
+        result = Result(profile.id, var.id)
+
+        self.progress("Saving your current layout…")
+        if backup.ensure_original(self.dconf):
+            self.progress("Original layout saved.")
+        backup.snapshot(paths.last_snapshot_dir(), self.dconf)
+        try:
+            keybinding.ensure(self.dconf)
+        except Exception as exc:  # non-fatal
+            result.warnings.append(f"Could not add Super+Shift+R shortcut: {exc}")
+
+        assets.ensure(profile.assets, self.progress)
+
+        # Before the extensions: GNOME Shell loads a newly installed extension at
+        # once, and a failed load is remembered until the next login.
+        if sysdeps.needs_gmenu(profile.extensions) and not sysdeps.gmenu_installed():
+            self.progress("The start menu needs a system library…")
+            try:
+                sysdeps.ensure_gmenu(self.progress)
+            except Exception as exc:
+                result.warnings.append(f"Could not install {sysdeps.GMENU_PACKAGE}: {exc}")
+
+        self.progress("Checking Shell extensions…")
+        wanted_exts = list(profile.extensions)
+        installed = self.ext.list()
+        for uuid in profile.extensions:
+            if uuid in installed:
+                continue
+            try:
+                self.ext.install(uuid, self.progress)
+            except ExtensionError as exc:
+                if uuid not in profiles.OPTIONAL_EXTENSIONS:
+                    raise
+                wanted_exts.remove(uuid)
+                result.warnings.append(
+                    f"Skipped the optional extension {uuid.split('@')[0]} ({exc}). "
+                    "Apply the look again to retry.")
+        result.needs_logout = self.ext.needs_logout
+
+        self.progress("Applying layout…")
+        version = shell_version(self.ext)
+        ini = substitute(layout_file(profile.layout, version).read_text())
+        per_dir = split_ini_by_dir(ini)
+        for d in profiles.MANAGED_DIRS:
+            self.dconf.reset_dir(d)
+        for d, dump in per_dir.items():
+            self.dconf.load(d, dump)
+
+        self.progress("Applying theme, icons, fonts and wallpaper…")
+        wanted = dict(profile.settings_for(var.id))
+        upstream = wanted.get(profiles.USER_THEME_NAME, "").strip("'")
+        overlay = build_shell_overlay(profile.id, upstream) if upstream else None
+        if overlay:
+            wanted[profiles.USER_THEME_NAME] = f"'{overlay}'"
+        if profiles.USER_THEME_NAME in wanted:
+            # User Themes only reloads when the name changes; blank it first so
+            # a rebuilt theme with the same name is picked up.
+            self.dconf.write(profiles.USER_THEME_NAME, "''")
+        original = backup.original_keys()
+        ext_keys = {"/org/gnome/shell/enabled-extensions",
+                    "/org/gnome/shell/disabled-extensions",
+                    "/org/gnome/shell/disable-user-extensions"}
+        for key in profiles.managed_keys():
+            if key in ext_keys:
+                continue
+            if key in wanted:
+                self.dconf.write(key, substitute(wanted[key]))
+            else:
+                # Keys this look does not use go back to the user's own value.
+                orig = original.get(key)
+                if orig is None:
+                    self.dconf.reset(key)
+                else:
+                    self.dconf.write(key, orig)
+
+        # The quick-switch extension is not in the managed set, so it stays
+        # enabled (or disabled) exactly as the user left it.
+        self.ext.set_enabled_set(wanted_exts, LAYOUT_EXTENSIONS + [USER_THEME])
+        menu_hint = None
+        for uuid in sysdeps.GMENU_EXTENSIONS:
+            if uuid in profile.extensions and self.ext.load_failed(uuid):
+                self.ext.retry(uuid)  # the library may have been installed since
+        if ARCMENU in profile.extensions and DASH_TO_PANEL in profile.extensions:
+            time.sleep(0.7)  # let the Shell try to load ArcMenu
+            if self.ext.load_failed(ARCMENU):
+                show_apps_button_as_start(self.dconf)
+                menu_hint = GMENU_LOGOUT_HINT if sysdeps.gmenu_installed() else GMENU_HINT
+                if sysdeps.gmenu_installed():
+                    result.needs_logout = True
+                result.warnings.append(menu_hint)
+
+        apply_gtk4(var.gtk4 if gtk4_override else None)
+
+        for uuid in profile.extensions:
+            errs = self.ext.errors(uuid)
+            if errs and not (uuid in sysdeps.GMENU_EXTENSIONS and
+                             (menu_hint or not sysdeps.gmenu_installed())):
+                result.warnings.append(f"{uuid}: {errs[-1]}")
+
+        _set_current({"profile": profile.id, "variant": var.id})
+        self.progress(f"{profile.label} applied.")
+        return result
+
+    # ------------------------------------------------------------ restore
+
+    def _keep_companion(self, restore_fn) -> None:
+        """Run a restore but keep the quick-switch extension enabled if it was."""
+        had = COMPANION in self.ext.enabled()
+        restore_fn()
+        if had and COMPANION not in self.ext.enabled():
+            self.ext.set_enabled_set([COMPANION], [COMPANION])
+
+    def restore_original(self) -> None:
+        if not backup.has_original():
+            raise backup.SnapshotError("No original layout saved yet: nothing was changed.")
+        self.progress("Restoring your original layout…")
+        self._keep_companion(lambda: backup.restore(paths.original_snapshot_dir(), self.dconf))
+        _set_current(None)
+        self.progress("Original layout restored.")
+
+    def revert_last(self, previous: dict | None) -> None:
+        self.progress("Reverting to previous look…")
+        self._keep_companion(lambda: backup.restore(paths.last_snapshot_dir(), self.dconf))
+        _set_current(previous)
+        self.progress("Reverted.")
+
+    # ---------------------------------------------------------- companion
+
+    def install_companion(self, data_dir: Path | None = None) -> bool:
+        """Copy the quick-switch extension into the user's extensions folder and
+        enable it. Returns True if a logout is needed before it shows up."""
+        data_dir = data_dir or paths.app_data_dir()
+        src = data_dir / "shell-extension" / COMPANION
+        dst = paths.extensions_dir() / COMPANION
+        if dst.exists():
+            shutil.rmtree(dst)
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(src, dst)
+        self.ext.set_enabled_set([COMPANION], [COMPANION])
+        # A brand-new extension folder is only discovered by GNOME Shell on login.
+        return not self.ext.is_installed(COMPANION)

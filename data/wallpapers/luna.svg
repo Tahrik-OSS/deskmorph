@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1a5fd0"/><stop offset="0.55" stop-color="#6aa8ee"/><stop offset="1" stop-color="#bfdcf7"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ac142"/><stop offset="1" stop-color="#2f7d1d"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa832"/><stop offset="1" stop-color="#205c12"/>
+    </linearGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#sky)"/>
+  <g fill="#ffffff" opacity="0.85">
+    <ellipse cx="900" cy="420" rx="360" ry="90"/><ellipse cx="1120" cy="380" rx="260" ry="110"/>
+    <ellipse cx="2700" cy="560" rx="420" ry="80"/><ellipse cx="2900" cy="520" rx="240" ry="95"/>
+    <ellipse cx="1900" cy="300" rx="200" ry="50" opacity="0.6"/>
+  </g>
+  <path d="M0 1500 C 700 1150 1700 1080 2500 1300 C 3100 1460 3500 1420 3840 1360 L3840 2160 L0 2160Z" fill="url(#hill)"/>
+  <path d="M0 1800 C 900 1600 2100 1700 3840 1650 L3840 2160 L0 2160Z" fill="url(#hill2)" opacity="0.8"/>
+</svg>

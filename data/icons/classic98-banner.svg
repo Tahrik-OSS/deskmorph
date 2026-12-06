@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="26" height="470" viewBox="0 0 26 470">
+  <defs>
+    <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#000080"/><stop offset="1" stop-color="#1084d0"/>
+    </linearGradient>
+  </defs>
+  <rect width="26" height="470" fill="url(#g)"/>
+  <text transform="translate(19 462) rotate(-90)" font-family="sans-serif" font-size="17"
+        fill="#ffffff"><tspan font-weight="bold">Classic</tspan><tspan fill="#c0c0c0"> 98</tspan></text>
+</svg>

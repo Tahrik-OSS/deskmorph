@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 640 360" font-family="sans-serif">
+<defs></defs>
+<rect width="640" height="360" fill="#3d3846"/>
+<rect width="640" height="20" fill="#000"/>
+<text x="12" y="14" font-size="10" fill="#fff">Activities</text>
+<text x="320.0" y="14" font-size="10" text-anchor="middle" fill="#fff">Your desktop</text>
+<g><rect x="150" y="70" width="340" height="190" rx="10" fill="#fafafa" stroke="rgba(0,0,0,.25)"/>
+<path d="M150 80 a10 10 0 0 1 10 -10 h320 a10 10 0 0 1 10 10 v12 h-340 z" fill="#ebebeb"/>
+<text x="320.0" y="85" font-size="10" text-anchor="middle" fill="#333" font-weight="bold">Your apps</text>
+<rect x="164" y="106" width="238" height="7" rx="3" fill="rgba(0,0,0,.12)"/>
+<rect x="164" y="122" width="204" height="7" rx="3" fill="rgba(0,0,0,.12)"/>
+<rect x="164" y="138" width="170" height="7" rx="3" fill="rgba(0,0,0,.12)"/>
+<rect x="164" y="154" width="136" height="7" rx="3" fill="rgba(0,0,0,.12)"/>
+</g>
+<g transform="translate(320 300)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M-26 0 a26 26 0 1 0 8 -19"/><path d="M-22 -30 l4 12 -12 3"/></g>
+</svg>

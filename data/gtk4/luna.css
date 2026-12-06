@@ -1,0 +1,76 @@
+/* luna libadwaita colours — part of DeskMorph (GPL-3.0). The GTK 3 theme for
+ * this look has no GTK 4 port, so libadwaita apps get matching colours. */
+@define-color accent_color #0b49c4;
+@define-color accent_bg_color #316ac5;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #ece9d8;
+@define-color window_fg_color #000000;
+@define-color view_bg_color #ffffff;
+@define-color view_fg_color #000000;
+@define-color headerbar_bg_color #0054e3;
+@define-color headerbar_fg_color #ffffff;
+@define-color headerbar_backdrop_color #ece9d8;
+@define-color sidebar_bg_color #d6dff7;
+@define-color sidebar_fg_color #000000;
+@define-color card_bg_color #f5f4ee;
+@define-color popover_bg_color #ffffff;
+@define-color dialog_bg_color #ece9d8;
+
+:root {
+  --accent-color: #0b49c4;
+  --accent-bg-color: #316ac5;
+  --accent-fg-color: #ffffff;
+  --window-bg-color: #ece9d8;
+  --window-fg-color: #000000;
+  --view-bg-color: #ffffff;
+  --view-fg-color: #000000;
+  --headerbar-bg-color: #0054e3;
+  --headerbar-fg-color: #ffffff;
+  --headerbar-backdrop-color: #ece9d8;
+  --sidebar-bg-color: #d6dff7;
+  --card-bg-color: #f5f4ee;
+  --popover-bg-color: #ffffff;
+  --dialog-bg-color: #ece9d8;
+  --window-radius: 8px;
+}
+
+headerbar { background-image: linear-gradient(to bottom, #3c8cf3, #0054e3); color: #ffffff; }
+headerbar:backdrop { background-image: none; }
+headerbar { border-radius: 8px 8px 0 0; }
+button.suggested-action { background-image: linear-gradient(to bottom, #5fbf5f, #2e8b2e); color: #ffffff; }
+
+/* ---- XP Luna controls ---- */
+button:not(.flat):not(.link):not(.suggested-action):not(.destructive-action),
+dropdown > button, menubutton > button:not(.flat) {
+  background-image: linear-gradient(to bottom, #ffffff, #ecebe6 85%, #d6d0c5);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  color: #000000;
+  box-shadow: none;
+}
+button:not(.flat):not(.link):hover {
+  box-shadow: inset 0 0 0 2px #f8b636;   /* XP orange hover glow */
+}
+button:not(.flat):active, button:not(.flat):checked {
+  background-image: linear-gradient(to bottom, #e5e3de, #f3f2ee);
+}
+button.suggested-action { border: 1px solid #1e6b1e; border-radius: 3px; }
+entry, spinbutton { border: 1px solid #7f9db9; border-radius: 0; background-color: #ffffff; }
+
+/* title bar buttons: square blue with white edge, red close */
+headerbar windowcontrols button {
+  min-width: 21px; min-height: 21px; padding: 0; margin: 0 1px;
+  border: 1px solid #ffffff;
+  border-radius: 3px;
+  background-image: linear-gradient(to bottom, #5a9cf7, #1c57d8);
+  color: #ffffff;
+  box-shadow: none;
+}
+headerbar windowcontrols button:hover { background-image: linear-gradient(to bottom, #7cb2fa, #2b6ae6); }
+headerbar windowcontrols button.close { background-image: linear-gradient(to bottom, #e9825f, #c43a1a); }
+headerbar windowcontrols button.close:hover { background-image: linear-gradient(to bottom, #f39a7a, #d64a28); }
+headerbar > windowhandle button:not(.suggested-action):not(.destructive-action) {
+  color: #ffffff;
+}
+headerbar .title { color: #ffffff; font-weight: bold; text-shadow: 1px 1px #0a246a; }
+headerbar .subtitle { color: #dce8fb; }

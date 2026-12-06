@@ -1,0 +1,24 @@
+name: Feature or new look request
+description: Suggest a new desktop look, a layout improvement or a feature.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What should DeskMorph do? For a new look, which desktop inspires it?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it useful?
+    validations:
+      required: true
+  - type: textarea
+    id: assets
+    attributes:
+      label: Open-source themes that could build it
+      description: >
+        Links to GTK, Shell, icon or cursor themes with a clear open-source license.
+        DeskMorph never ships original Apple, Microsoft or Canonical artwork.

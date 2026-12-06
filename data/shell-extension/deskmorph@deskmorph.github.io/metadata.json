@@ -1,0 +1,8 @@
+{
+  "uuid": "deskmorph@deskmorph.github.io",
+  "name": "DeskMorph Quick Switch",
+  "description": "Switch DeskMorph desktop looks from the top bar or taskbar.",
+  "shell-version": ["45", "46", "47", "48", "49"],
+  "url": "https://github.com/Tahrik-OSS/deskmorph",
+  "version": 1
+}

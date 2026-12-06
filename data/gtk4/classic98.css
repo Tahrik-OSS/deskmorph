@@ -1,0 +1,61 @@
+/* classic98 libadwaita colours — part of DeskMorph (GPL-3.0). The GTK 3 theme for
+ * this look has no GTK 4 port, so libadwaita apps get matching colours. */
+@define-color accent_color #000080;
+@define-color accent_bg_color #000080;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #c0c0c0;
+@define-color window_fg_color #000000;
+@define-color view_bg_color #ffffff;
+@define-color view_fg_color #000000;
+@define-color headerbar_bg_color #1084d0;
+@define-color headerbar_fg_color #ffffff;
+@define-color headerbar_backdrop_color #c0c0c0;
+@define-color sidebar_bg_color #c0c0c0;
+@define-color sidebar_fg_color #000000;
+@define-color card_bg_color #d4d0c8;
+@define-color popover_bg_color #ffffff;
+@define-color dialog_bg_color #c0c0c0;
+
+:root {
+  --accent-color: #000080;
+  --accent-bg-color: #000080;
+  --accent-fg-color: #ffffff;
+  --window-bg-color: #c0c0c0;
+  --window-fg-color: #000000;
+  --view-bg-color: #ffffff;
+  --view-fg-color: #000000;
+  --headerbar-bg-color: #1084d0;
+  --headerbar-fg-color: #ffffff;
+  --headerbar-backdrop-color: #c0c0c0;
+  --sidebar-bg-color: #c0c0c0;
+  --card-bg-color: #d4d0c8;
+  --popover-bg-color: #ffffff;
+  --dialog-bg-color: #c0c0c0;
+  --window-radius: 0px;
+}
+
+headerbar { background-image: linear-gradient(to bottom, #000080, #1084d0); color: #ffffff; }
+headerbar:backdrop { background-image: none; }
+headerbar { background-image: linear-gradient(to right, #000080, #1084d0); }
+headerbar:backdrop { background-image: linear-gradient(to right, #808080, #b5b5b5); }
+button, entry, .card, popover > contents, window, list, row, switch, checkbutton check {
+  border-radius: 0;
+}
+button:not(.flat) {
+  background-color: #c0c0c0;
+  box-shadow: inset -1px -1px #000000, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+button:not(.flat):active, button:not(.flat):checked {
+  box-shadow: inset 1px 1px #000000, inset -1px -1px #ffffff, inset 2px 2px #808080, inset -2px -2px #dfdfdf;
+}
+entry { background-color: #ffffff; box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff, inset 2px 2px #000000; }
+/* default buttons: black bold text with the extra dark frame of a 98 default button */
+button.suggested-action, button.destructive-action {
+  background-color: #c0c0c0; background-image: none; color: #000000; font-weight: bold;
+  box-shadow: inset 0 0 0 1px #000000, inset -2px -2px #808080, inset 2px 2px #ffffff;
+}
+button.suggested-action:hover { background-color: #d4d0c8; }
+button:disabled { color: #808080; text-shadow: 1px 1px #ffffff; }
+.card { border-radius: 0; box-shadow: inset -1px -1px #808080, inset 1px 1px #ffffff; }
+headerbar windowcontrols button { min-width: 20px; min-height: 18px; padding: 0; }
+headerbar windowcontrols button image { color: #000000; }

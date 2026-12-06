@@ -1,0 +1,107 @@
+/* Human-Classic for GTK 4 / libadwaita — part of DeskMorph (GPL-3.0).
+ * libadwaita reads these named colours; no widget CSS is replaced. */
+@define-color accent_color #a46f00;
+@define-color accent_bg_color #d1940c;
+@define-color accent_fg_color #ffffff;
+@define-color window_bg_color #efebe7;
+@define-color window_fg_color #101010;
+@define-color view_bg_color #ffffff;
+@define-color view_fg_color #101010;
+@define-color headerbar_bg_color #b0804a;
+@define-color headerbar_fg_color #ffffff;
+@define-color headerbar_backdrop_color #cdb08a;
+@define-color headerbar_border_color #6f4b25;
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.2);
+@define-color sidebar_bg_color #e6dfd7;
+@define-color sidebar_fg_color #101010;
+@define-color sidebar_backdrop_color #ece6df;
+@define-color card_bg_color #faf8f6;
+@define-color popover_bg_color #f7f4f1;
+@define-color dialog_bg_color #efebe7;
+
+:root {
+  --accent-color: #a46f00;
+  --accent-bg-color: #d1940c;
+  --accent-fg-color: #ffffff;
+  --window-bg-color: #efebe7;
+  --window-fg-color: #101010;
+  --view-bg-color: #ffffff;
+  --headerbar-bg-color: #b0804a;
+  --headerbar-fg-color: #ffffff;
+  --headerbar-backdrop-color: #cdb08a;
+  --sidebar-bg-color: #e6dfd7;
+  --popover-bg-color: #f7f4f1;
+  --dialog-bg-color: #efebe7;
+}
+
+headerbar {
+  background-image: linear-gradient(to bottom, #c99a5c, #9c6b37);
+}
+headerbar:backdrop {
+  background-image: linear-gradient(to bottom, #d9bd98, #bf9a6e);
+}
+
+/* ---- GNOME 2 era bevels: raised gradient buttons, sunken entries ---- */
+button:not(.flat):not(.link), dropdown > button, menubutton > button:not(.flat),
+spinbutton > button, splitbutton > button {
+  background-image: linear-gradient(to bottom, #fdfbf9, #ddd5cb);
+  border: 1px solid #9a8f83;
+  border-radius: 4px;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.9), 0 1px rgba(0, 0, 0, 0.08);
+  color: #101010;
+}
+button:not(.flat):not(.link):hover, dropdown > button:hover {
+  background-image: linear-gradient(to bottom, #ffffff, #e8e1d8);
+}
+button:not(.flat):not(.link):active, button:not(.flat):checked,
+dropdown > button:active {
+  background-image: linear-gradient(to bottom, #d2c8bc, #e9e3dc);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+button.suggested-action, button.suggested-action:not(.flat) {
+  background-image: linear-gradient(to bottom, #f0b84a, #c88a0a);
+  border-color: #9a6a05;
+  color: #ffffff;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.45);
+}
+button.suggested-action:hover { background-image: linear-gradient(to bottom, #f5c560, #d1940c); }
+button.destructive-action, button.destructive-action:not(.flat) {
+  background-image: linear-gradient(to bottom, #e0614f, #b83322);
+  border-color: #8f2316;
+  color: #ffffff;
+}
+
+/* title bar: glossy brown with bevelled buttons, like Human 8.04 */
+headerbar {
+  border-bottom: 1px solid #6f4b25;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.3);
+}
+headerbar button:not(.suggested-action):not(.destructive-action),
+headerbar windowcontrols button {
+  background-image: linear-gradient(to bottom, #d9b27e, #a87640);
+  border: 1px solid #6f4b25;
+  border-radius: 3px;
+  color: #ffffff;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.35);
+}
+headerbar button:hover, headerbar windowcontrols button:hover {
+  background-image: linear-gradient(to bottom, #e6c290, #b9874d);
+}
+headerbar windowcontrols button.close {
+  background-image: linear-gradient(to bottom, #f0a254, #c8620e);
+  border-color: #7c3c05;
+}
+headerbar windowcontrols button { min-width: 20px; min-height: 20px; padding: 1px; margin: 0 1px; }
+
+entry, spinbutton, dropdown > popover > contents {
+  border: 1px solid #9a8f83;
+  border-radius: 3px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+  background-color: #ffffff;
+}
+.card, list.boxed-list {
+  border: 1px solid #c4b9ad;
+  border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  background-color: #fbf9f7;
+}

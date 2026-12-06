@@ -1,0 +1,65 @@
+name: Bug report
+description: Something does not look or work right after applying a look.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve DeskMorph. Please search existing issues first.
+        If your desktop is in a bad state, run `deskmorph restore` or press Super+Shift+R.
+  - type: dropdown
+    id: look
+    attributes:
+      label: Look
+      options:
+        - Cupertino
+        - Redmond 11
+        - Luna
+        - Classic 98
+        - Human
+        - My Original Layout (restore)
+        - Not look-specific
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead? Screenshots help a lot.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Apply Luna
+        2. Open Files
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `deskmorph doctor`
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Distribution and version
+      placeholder: Debian 13, Ubuntu 25.04, Fedora 42...
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install DeskMorph?
+      options:
+        - .deb package
+        - install.sh (per user)
+        - Flatpak
+        - From source (python3 -m deskmorph)
+    validations:
+      required: true

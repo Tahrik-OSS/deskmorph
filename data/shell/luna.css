@@ -1,0 +1,97 @@
+/* Luna start menu — DeskMorph overlay on top of the Windows XP Luna Shell theme.
+ * White program list on the left, light blue places column on the right,
+ * thick blue frame with rounded top corners. */
+.popup-menu.arcmenu-menu .popup-menu-content {
+  background-color: #ffffff;
+  background-gradient-direction: horizontal;
+  background-gradient-start: #ffffff;
+  background-gradient-end: #cfdff7;
+  border: 3px solid #1c4fc9;
+  border-top-width: 34px;
+  border-radius: 8px 8px 0 0;
+  padding: 6px;
+  color: #000000;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.45);
+}
+.popup-menu.arcmenu-menu .popup-menu-item,
+.popup-menu.arcmenu-menu StButton { border-radius: 0; color: #000000; }
+.popup-menu.arcmenu-menu .popup-menu-item:hover, .popup-menu.arcmenu-menu .popup-menu-item:focus,
+.popup-menu.arcmenu-menu .popup-menu-item.selected, .popup-menu.arcmenu-menu StButton:hover,
+.popup-menu.arcmenu-menu StButton:focus {
+  background-color: #316ac5;
+  color: #ffffff;
+}
+.popup-menu.arcmenu-menu .popup-separator-menu-item-separator,
+.popup-menu.arcmenu-menu .separator-color-style {
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(225, 120, 30, 0);
+  background-gradient-end: #e1781e;
+  height: 2px;
+}
+.popup-menu.arcmenu-menu StEntry { border-radius: 0; border: 1px solid #7f9db9; background-color: #ffffff; color: #000; }
+.popup-menu.arcmenu-menu .user-icon { border: 2px solid #ffffff; border-radius: 4px; }
+
+
+/* ---------- taskbar buttons: rounded glossy XP buttons ---------- */
+#dashtopanelScrollview .overview-tile .dtp-container {
+  background-image: url("{state}/icons/luna-task.svg");
+  background-size: cover;
+  margin: 0 1px;
+}
+/* The focused window's button is tinted by Dash to Panel's focus highlight
+ * (see task_buttons() in tools/gen_layouts.py). */
+#dashtopanelScrollview .overview-tile .overview-label { color: #ffffff; }
+
+/* notification area (tray icons + clock): lighter blue block with a dark edge,
+ * like XP. Gradients, not images: St draws background images at natural width.
+ * The tray is #panelRight plus the system menu and clock buttons that Dash to
+ * Panel places right after it; buttons in the left box keep their own colours. */
+#panel.dashtopanelMainPanel #panelRight,
+#panel.dashtopanelMainPanel .panel-button {
+  background-gradient-direction: vertical;
+  background-gradient-start: #19a6f0;
+  background-gradient-end: #0c76d4;
+  border-width: 0;
+  border-radius: 0;
+  color: #ffffff;
+}
+#panel.dashtopanelMainPanel #panelRight {
+  border-left: 1px solid #0a4fa8;
+  box-shadow: inset 1px 0 0 0 #5cc4fa;
+  padding-left: 6px;
+}
+#panel.dashtopanelMainPanel #panelLeft .panel-button,
+#panel.dashtopanelMainPanel #panelCenter .panel-button { background-gradient-direction: none; }
+#panel.dashtopanelMainPanel .panel-button.clock-display .clock { color: #ffffff; }
+/* the stock theme sets `background: none !important` on the clock button */
+#panel.dashtopanelMainPanel .panel-button.clock-display {
+  background-gradient-direction: vertical !important;
+  background-gradient-start: #19a6f0 !important;
+  background-gradient-end: #0c76d4 !important;
+}
+
+/* start button: green, square on the left, rounded on the right, italic label */
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu {
+  background-gradient-direction: vertical;
+  background-gradient-start: #4fb34a;
+  background-gradient-end: #2f8a2c;
+  border-radius: 0 14px 14px 0;
+  border-width: 0;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+  margin: 0 6px 0 0;
+}
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:hover {
+  background-gradient-start: #5ec958;
+  background-gradient-end: #379a33;
+}
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:active,
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:checked {
+  background-gradient-start: #2a7a27;
+  background-gradient-end: #3f9a3b;
+}
+.arcmenu-panel-menu StLabel.arcmenu-menu-button {
+  font-style: italic;
+  font-weight: bold;
+  font-size: 12pt;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
+}

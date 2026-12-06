@@ -1,0 +1,124 @@
+/* Classic 98 — DeskMorph overlay on top of the stock GNOME Shell theme.
+ * Grey 3-D bevel, navy side banner, navy highlight, square corners. */
+.popup-menu.arcmenu-menu { font-size: 9pt; }
+.popup-menu.arcmenu-menu .popup-menu-content {
+  background-color: #c0c0c0;
+  background-image: url("{state}/icons/classic98-banner.svg");
+  background-position: 0px 0px;
+  background-repeat: no-repeat;
+  background-size: 26px auto;
+  padding: 3px 3px 3px 30px;
+  border-radius: 0;
+  border-width: 2px;
+  border-top-color: #ffffff;
+  border-left-color: #ffffff;
+  border-right-color: #000000;
+  border-bottom-color: #000000;
+  box-shadow: none;
+  color: #000000;
+}
+.popup-menu.arcmenu-menu .popup-menu-item,
+.popup-menu.arcmenu-menu StButton { border-radius: 0; color: #000000; background-color: transparent; }
+.popup-menu.arcmenu-menu .popup-menu-item:hover, .popup-menu.arcmenu-menu .popup-menu-item:focus,
+.popup-menu.arcmenu-menu .popup-menu-item.selected, .popup-menu.arcmenu-menu StButton:hover,
+.popup-menu.arcmenu-menu StButton:focus, .popup-menu.arcmenu-menu .popup-menu-item:checked {
+  background-color: #000080;
+  color: #ffffff;
+}
+.popup-menu.arcmenu-menu .popup-separator-menu-item-separator,
+.popup-menu.arcmenu-menu .separator-color-style {
+  height: 2px;
+  background-color: #808080;
+  border-bottom: 1px solid #ffffff;
+}
+.popup-menu.arcmenu-menu StEntry {
+  border-radius: 0;
+  background-color: #ffffff;
+  color: #000000;
+  border-width: 2px;
+  border-top-color: #808080;
+  border-left-color: #808080;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+}
+
+/* ---------- taskbar: raised buttons, sunken when pressed or focused ----------
+ * St accepts one value only in border-width, so every side is set on its own.
+ * Task buttons use a 9-slice border-image: it only paints, so the bevel and
+ * the gap around it never make the button taller than the panel. */
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu {
+  background-color: #c0c0c0;
+  border-radius: 0;
+  border-width: 1px;
+  border-style: solid;
+  border-top-color: #ffffff;
+  border-left-color: #ffffff;
+  border-right-color: #000000;
+  border-bottom-color: #000000;
+  box-shadow: inset -1px -1px 0 0 #808080;
+  margin: 0 3px 0 2px;
+  font-weight: bold;
+}
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:active,
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:checked {
+  border-top-color: #000000;
+  border-left-color: #000000;
+  border-right-color: #ffffff;
+  border-bottom-color: #ffffff;
+  box-shadow: inset 1px 1px 0 0 #808080;
+}
+#dashtopanelScrollview .overview-tile .dtp-container {
+  border-image: url("{state}/icons/classic98-task.svg") 2;
+  background-color: transparent;
+}
+/* The focused window's button: Dash to Panel's focus highlight lightens the
+ * face, and its running indicator (an unnamed StWidget, the only one directly
+ * in the dots container besides the label box) is stretched over the whole
+ * button to carry the sunken frame (see task_buttons() in tools/gen_layouts.py). */
+#dashtopanelScrollview .dtp-dots-container > StWidget {
+  border-image: url("{state}/icons/classic98-task-focused.svg") 2;
+}
+#dashtopanelScrollview .dtp-dots-container > StBoxLayout { border-image: none; }
+
+/* ---------- notification area: one sunken box around the icons and the clock.
+ * The box is #panelRight plus the system menu and clock buttons that Dash to
+ * Panel places right after it, so each part draws its share of the frame. */
+#panel.dashtopanelMainPanel .panel-button,
+#panel.dashtopanelMainPanel .panel-button.clock-display {
+  color: #000000;
+  background-color: #c0c0c0;
+  border-radius: 0;
+  border-style: solid;
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-left-width: 0;
+  border-right-width: 0;
+  border-top-color: #808080;
+  border-bottom-color: #ffffff;
+}
+#panel.dashtopanelMainPanel #panelRight {
+  border-style: solid;
+  border-top-width: 1px;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+  border-top-color: #808080;
+  border-left-color: #808080;
+  border-bottom-color: #ffffff;
+  margin-left: 4px;
+  padding-left: 4px;
+}
+#panel.dashtopanelMainPanel #panelRight .panel-button { border-top-width: 0; border-bottom-width: 0; }
+/* the stock theme styles the clock with !important */
+#panel.dashtopanelMainPanel .panel-button.clock-display {
+  background-color: #c0c0c0 !important;
+  border-style: solid !important;
+  border-top-width: 1px !important;
+  border-bottom-width: 1px !important;
+  border-left-width: 0 !important;
+  border-right-width: 1px !important;
+  border-top-color: #808080 !important;
+  border-bottom-color: #ffffff !important;
+  border-right-color: #ffffff !important;
+  margin-right: 2px;
+}
+#panel.dashtopanelMainPanel .panel-button.clock-display .clock { color: #000000; border-radius: 0; border-width: 0; }
