@@ -719,9 +719,24 @@ export default class DeskMorphMenuExtension extends Extension {
         this._cascade = null;
         this._styleId = this._settings.connect('changed::style', () => this._rebuild());
         this._rebuild();
+        // DeskMorph keeps the previous menu enabled until this extension has
+        // loaded (GNOME Shell only finds new extensions at login). Now that it
+        // has, turn the previous menu off so the panel never shows two.
+        this._takeOverId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            this._takeOverId = 0;
+            for (const uuid of this._settings.get_strv('replaces')) {
+                if (Main.extensionManager.lookup(uuid))
+                    Main.extensionManager.disableExtension(uuid);
+            }
+            return GLib.SOURCE_REMOVE;
+        });
     }
 
     disable() {
+        if (this._takeOverId) {
+            GLib.source_remove(this._takeOverId);
+            this._takeOverId = 0;
+        }
         this._settings.disconnect(this._styleId);
         this._clear();
         this._settings = null;

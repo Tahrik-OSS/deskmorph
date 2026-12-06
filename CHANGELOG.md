@@ -30,6 +30,9 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   frames helper is restarted after every switch, revert and restore.
 - Luna and Classic 98: libadwaita window buttons match the look, Luna inactive title bars
   are pale blue, and title bar contents of inactive windows are no longer faded.
+- Luna and Classic 98 showed two Start buttons after the logout that loaded DeskMorph
+  Classic Menus. The extension now turns off the menus it replaces (ArcMenu, or the
+  Applications and Places menus in Human) when it starts.
 
 ## [0.1.0] - 2026-12-05
 

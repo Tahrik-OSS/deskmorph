@@ -398,6 +398,16 @@ class ApplyRestoreTests(TempHome):
         self.assertNotIn(applier.MENU_LOGOUT_HINT, res.warnings)
         self.assertNotIn(applier.MENU_UPDATE_HINT, res.warnings)
 
+    def test_classic_menu_replaces_match_profiles(self):
+        for p in profiles.PROFILES:
+            if not p.classic_menu:
+                continue
+            ini = applier.layout_file(p.layout, "48").read_text()
+            dirs = applier.split_ini_by_dir(ini)
+            items = parse_dump(dirs["/org/gnome/shell/extensions/deskmorph-menu/"])["/"]
+            self.assertEqual(items["style"], f"'{p.classic_menu}'")
+            self.assertEqual(parse_strv(items["replaces"]), p.menu_replaces, p.id)
+
     def test_bundled_extension_copied_only_when_changed(self):
         self.assertTrue(applier.install_bundled_extension(profiles.CLASSIC_MENU))
         self.assertFalse(applier.install_bundled_extension(profiles.CLASSIC_MENU))

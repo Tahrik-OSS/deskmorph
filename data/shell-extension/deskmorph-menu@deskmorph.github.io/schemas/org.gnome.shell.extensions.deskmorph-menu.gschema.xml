@@ -12,5 +12,10 @@
       <summary>Menu style</summary>
       <description>win98: single-column Start menu with cascading submenus. xp: two-column Start menu with user header. gnome2: Applications, Places and System menus.</description>
     </key>
+    <key name="replaces" type="as">
+      <default>[]</default>
+      <summary>Extensions to turn off</summary>
+      <description>Menu extensions this one replaces. They are disabled when this extension starts, so only one menu is shown.</description>
+    </key>
   </schema>
 </schemalist>
