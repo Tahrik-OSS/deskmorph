@@ -10,6 +10,7 @@ import io
 import json
 import os
 import shutil
+import subprocess
 import tarfile
 import tempfile
 import unittest
@@ -554,6 +555,23 @@ class X11FramesTests(unittest.TestCase):
                 mock.patch.object(applier.subprocess, "Popen") as popen:
             self.assertFalse(applier.restart_x11_frames(Path(d)))
             popen.assert_not_called()
+
+
+class ShellShimTests(unittest.TestCase):
+    """Install scripts must see the host Shell version even without gnome-shell (Flatpak)."""
+
+    def test_shim_reports_version_when_shell_missing(self):
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(assets.shutil, "which", return_value=None):
+            bindir = assets._shell_shim(Path(d), version=lambda: "48.7")
+            out = subprocess.run([str(bindir / "gnome-shell"), "--version"],
+                                 capture_output=True, text=True, check=True).stdout
+            self.assertEqual(out.strip(), "GNOME Shell 48.7")
+
+    def test_no_shim_when_shell_present(self):
+        with tempfile.TemporaryDirectory() as d, \
+                mock.patch.object(assets.shutil, "which", return_value="/usr/bin/gnome-shell"):
+            self.assertIsNone(assets._shell_shim(Path(d), version=lambda: "48"))
 
 if __name__ == "__main__":
     unittest.main()

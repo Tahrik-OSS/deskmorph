@@ -261,15 +261,39 @@ def _run_script(workdir: Path, script: str, args: list[str], progress: Progress 
     shutil.rmtree(stage_root)
 
 
+def _host_shell_version() -> str:
+    from . import extensions
+
+    return extensions.shell_version(extensions.ShellExtensions())
+
+
+def _shell_shim(home: Path, version: Callable[[], str] = _host_shell_version) -> Path | None:
+    """Upstream install scripts pick their GNOME Shell styles from `gnome-shell --version`.
+    Inside a Flatpak there is no gnome-shell command, and the scripts then fall back to
+    older styles. Provide a stand-in that reports the host's Shell version."""
+    if shutil.which("gnome-shell"):
+        return None
+    bindir = home / ".deskmorph-bin"
+    bindir.mkdir(parents=True, exist_ok=True)
+    shim = bindir / "gnome-shell"
+    shim.write_text(f'#!/bin/sh\necho "GNOME Shell {version()}"\n')
+    shim.chmod(0o755)
+    return bindir
+
+
 def _exec_script(workdir: Path, script: str, args: list[str], home: Path) -> None:
+    # HOME points into staging so nothing outside it can be touched.
+    env = {**os.environ, "HOME": str(home), "SUDO_USER": ""}
+    bindir = _shell_shim(home)
+    if bindir:
+        env["PATH"] = f"{bindir}{os.pathsep}{env.get('PATH', '/usr/bin:/bin')}"
     proc = subprocess.run(
         ["bash", script, *args],
         cwd=workdir,
         capture_output=True,
         text=True,
         stdin=subprocess.DEVNULL,
-        # HOME points into staging so nothing outside it can be touched.
-        env={**os.environ, "HOME": str(home), "SUDO_USER": ""},
+        env=env,
         check=False,
     )
     if proc.returncode != 0:

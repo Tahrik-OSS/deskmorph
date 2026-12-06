@@ -20,6 +20,8 @@ finish-args:
   - --env=DCONF_USER_CONFIG_DIR=.config/dconf
   # install / enable GNOME Shell extensions
   - --talk-name=org.gnome.Shell.Extensions
+  # "Log Out" button after the one-time setup
+  - --talk-name=org.gnome.SessionManager
   # installs the start menu library (gir1.2-gmenu-3.0) on the host when needed
   - --system-talk-name=org.freedesktop.PackageKit
   - --filesystem=host-os:ro

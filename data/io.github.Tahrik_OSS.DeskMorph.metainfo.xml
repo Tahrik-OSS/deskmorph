@@ -59,11 +59,18 @@
   <developer id="io.github.tahrik_oss">
     <name>Tahrik Studio</name>
   </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#f6c48a</color>
+    <color type="primary" scheme_preference="dark">#3d2f73</color>
+  </branding>
   <content_rating type="oars-1.1"/>
   <requires>
     <internet>first-run</internet>
   </requires>
   <releases>
+    <release version="0.1.2" date="2026-12-06">
+      <description><p>Flatpak fixes: correct GNOME Shell styles for Redmond 11 and a working Log Out button. Adds support links.</p></description>
+    </release>
     <release version="0.1.1" date="2026-12-06">
       <description><p>New app ID io.github.Tahrik_OSS.DeskMorph, as required for Flathub.</p></description>
     </release>

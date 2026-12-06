@@ -7,6 +7,21 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-06
+
+### Added
+
+- Buy Me a Coffee links in the README, the About dialog and the AppStream data.
+- AppStream branding colours for software centres.
+
+### Fixed
+
+- Flatpak: theme install scripts now see the host's GNOME Shell version, so Redmond 11 gets
+  the Shell styles for the running GNOME release instead of older ones.
+- Flatpak: the **Log Out** button now works (access to the GNOME session manager).
+- README: the classic menus support GNOME 48 and 49; older releases use ArcMenu or the
+  standard Applications and Places menus.
+
 ## [0.1.1] - 2026-12-06
 
 ### Changed
@@ -42,6 +57,7 @@ First public release.
   quick-switch menu for the top bar.
 - Debian package and Flatpak manifest.
 
-[Unreleased]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/Tahrik-OSS/deskmorph/releases/tag/v0.1.0
