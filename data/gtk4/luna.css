@@ -39,9 +39,9 @@
  * left a light strip above and below it. The window clips the top corners. */
 headerbar, toolbarview > .top-bar { background-image: linear-gradient(to bottom, #3c8cf3, #0054e3); color: #ffffff; }
 /* XP draws inactive title bars in pale blue, not in the window colour */
-headerbar:backdrop, toolbarview > .top-bar:backdrop { background-image: linear-gradient(to bottom, #a6c0f0, #7b9fe3); color: #e3ebfa; }
+headerbar:backdrop, toolbarview > .top-bar:backdrop { background-image: linear-gradient(to bottom, #8eaae8, #6487d9); color: #ffffff; }
 toolbarview > .top-bar headerbar, toolbarview > .top-bar headerbar:backdrop { background: none; box-shadow: none; }
-headerbar:backdrop .title { color: #e3ebfa; text-shadow: none; }
+headerbar:backdrop .title { color: #ffffff; text-shadow: 1px 1px #4a69b8; }
 button.suggested-action { background-image: linear-gradient(to bottom, #5fbf5f, #2e8b2e); color: #ffffff; }
 
 /* ---- XP Luna controls ---- */
@@ -85,3 +85,10 @@ headerbar .subtitle { color: #dce8fb; }
 windowcontrols > button > image { background: none; box-shadow: none; }
 /* XP does not fade the title bar contents of inactive windows */
 headerbar:backdrop > windowhandle, .top-bar:backdrop > windowhandle, .bottom-bar:backdrop > windowhandle { filter: none; }
+/* Disabled buttons use the XP disabled face instead of libadwaita's fade, which let the
+ * blue title bar show through and hid the button and its label. */
+button:disabled { filter: none; }
+button:disabled:not(.flat):not(.suggested-action):not(.destructive-action) {
+  background-image: none; background-color: #f4f3ee; border-color: #c9c7ba; color: #aca899;
+}
+button:disabled label, button:disabled image { filter: none; }

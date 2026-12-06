@@ -38,7 +38,7 @@
  * apps such as Files pad the header bar inside it, and painting only the header bar
  * left a light strip above and below it. */
 headerbar, toolbarview > .top-bar { background-image: linear-gradient(to right, #000080, #1084d0); color: #ffffff; }
-headerbar:backdrop, toolbarview > .top-bar:backdrop { background-image: linear-gradient(to right, #808080, #b5b5b5); }
+headerbar:backdrop, toolbarview > .top-bar:backdrop { background-image: linear-gradient(to right, #6f6f6f, #a0a0a0); }
 toolbarview > .top-bar headerbar, toolbarview > .top-bar headerbar:backdrop { background: none; box-shadow: none; }
 button, entry, .card, popover > contents, window, list, row, switch, checkbutton check {
   border-radius: 0;
@@ -74,3 +74,7 @@ windowcontrols > button > image { background: none; box-shadow: none; color: #00
 headerbar button:not(.flat):not(.suggested-action):not(.destructive-action) { color: #000000; }
 /* Windows 98 does not fade the title bar contents of inactive windows */
 headerbar:backdrop > windowhandle, .top-bar:backdrop > windowhandle, .bottom-bar:backdrop > windowhandle { filter: none; }
+/* Disabled buttons keep the grey 98 face with etched grey text instead of libadwaita's
+ * fade, which let the blue title bar show through and hid the button. */
+button:disabled { filter: none; }
+button:disabled label, button:disabled image { filter: none; color: #808080; -gtk-icon-shadow: 1px 1px #ffffff; }

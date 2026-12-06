@@ -31,6 +31,11 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Classic 98 and Human: the content pane title bar sat lower than the sidebar title bar
   with a light strip above it. The title bar is now painted on the whole top bar.
 - DeskMorph Classic Menus now close when you click outside the menu.
+- Title bar contrast: Human title bar buttons in GTK 3 apps such as GNOME Terminal had white
+  icons on light buttons. Human now uses brown buttons with white icons on active windows and
+  tan buttons with dark icons on inactive ones, the same in GTK 3 and GTK 4 apps. Inactive
+  title bars in Human are no longer faded, Luna and Classic 98 inactive title bars are darker,
+  and disabled title bar buttons in Luna, Classic 98 and Human stay readable.
 - The password was asked again by `pkexec` when a PackageKit install failed; `pkexec` is now
   only used when PackageKit is not installed.
 - Desktop icons: the GnomeDesktop 3 library that Desktop Icons NG needs is now installed on
