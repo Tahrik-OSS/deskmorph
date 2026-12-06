@@ -1,0 +1,10 @@
+# Lint settings for `ruff check .` (also run in CI).
+target-version = "py311"
+line-length = 110
+
+[lint]
+select = ["E", "F", "W", "B", "I"]
+
+[lint.per-file-ignores]
+# Long inline SVG markup.
+"tools/gen_previews.py" = ["E501"]

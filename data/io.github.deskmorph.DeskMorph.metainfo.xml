@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.deskmorph.DeskMorph</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>DeskMorph</name>
+  <summary>Switch the whole desktop look and layout with one click</summary>
+  <description>
+    <p>
+      DeskMorph changes your entire GNOME desktop in one click: theme, icons,
+      cursor, fonts, wallpaper, sounds, panels, taskbar, dock and start menu.
+    </p>
+    <p>Included looks:</p>
+    <ul>
+      <li>Cupertino: top menu bar and centered dock</li>
+      <li>Redmond 11: centered taskbar with start menu</li>
+      <li>Luna: blue taskbar with a green start button</li>
+      <li>Classic 98: grey taskbar, classic Start menu and retro sounds</li>
+      <li>Human: GNOME 2 style two-panel layout in warm brown</li>
+    </ul>
+    <p>
+      Your original desktop is saved before the first change and can be
+      restored at any time, or with the Super+Shift+R shortcut. Looks are built
+      from open-source community themes. DeskMorph is not affiliated with
+      Apple, Microsoft or Canonical.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.deskmorph.DeskMorph.desktop</launchable>
+  <url type="homepage">https://github.com/Tahrik-OSS/deskmorph</url>
+  <url type="bugtracker">https://github.com/Tahrik-OSS/deskmorph/issues</url>
+  <url type="vcs-browser">https://github.com/Tahrik-OSS/deskmorph</url>
+  <url type="contribute">https://github.com/Tahrik-OSS/deskmorph/blob/main/CONTRIBUTING.md</url>
+  <developer id="io.github.deskmorph">
+    <name>Tahrik Studio</name>
+  </developer>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <internet>first-run</internet>
+  </requires>
+  <releases>
+    <release version="0.1.0" date="2026-12-05">
+      <description><p>First release.</p></description>
+    </release>
+  </releases>
+</component>

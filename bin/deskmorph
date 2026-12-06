@@ -1,0 +1,10 @@
+#!/bin/sh
+# Launcher for a source checkout or a ~/.local install.
+HERE="$(dirname "$(readlink -f "$0")")"
+for root in "$HERE/.." "$HERE/../lib/deskmorph" "$HERE/../share/deskmorph"; do
+  if [ -f "$root/deskmorph/__main__.py" ]; then
+    PYTHONPATH="$(readlink -f "$root")${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m deskmorph "$@"
+  fi
+done
+echo "deskmorph: package not found next to $0" >&2
+exit 1

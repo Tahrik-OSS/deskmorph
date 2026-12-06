@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=DeskMorph
+GenericName=Desktop Look Switcher
+Comment=Switch the whole desktop look and layout with one click
+Exec=deskmorph
+Icon=io.github.deskmorph.DeskMorph
+Terminal=false
+Categories=GNOME;GTK;Settings;DesktopSettings;
+Keywords=theme;look;layout;taskbar;dock;icons;retro;appearance;
+StartupNotify=true
+DBusActivatable=false

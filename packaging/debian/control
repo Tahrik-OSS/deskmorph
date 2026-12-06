@@ -1,0 +1,17 @@
+Package: deskmorph
+Version: @VERSION@
+Section: gnome
+Priority: optional
+Architecture: all
+Maintainer: Tahrik Studio <deskmorph@users.noreply.github.com>
+Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.5), dconf-cli, gnome-shell (>= 45), gir1.2-gmenu-3.0
+Recommends: fontconfig, gtk-update-icon-cache
+Homepage: https://github.com/Tahrik-OSS/deskmorph
+Description: switch the whole GNOME desktop look and layout with one click
+ DeskMorph changes theme, icons, cursor, fonts, wallpaper, sounds, panels,
+ taskbar, dock and start menu in one click. Included looks: Cupertino,
+ Redmond 11, Luna, Classic 98 and Human. Your original desktop is saved
+ before the first change and can be restored at any time.
+ .
+ Theme assets are downloaded per user on first use from pinned upstream
+ releases and verified with SHA-256.

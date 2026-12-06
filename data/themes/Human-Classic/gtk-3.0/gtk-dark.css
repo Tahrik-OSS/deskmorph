@@ -1,0 +1,77 @@
+/* Human-Classic for GTK 3 — part of DeskMorph (GPL-3.0).
+ * Built on top of Adwaita; only colours and bevels are changed. */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+
+@define-color hc_bg #efebe7;
+@define-color hc_fg #101010;
+@define-color hc_base #ffffff;
+@define-color hc_orange #d1940c;
+@define-color hc_orange_dark #a46f00;
+@define-color hc_border #a89f94;
+@define-color hc_title_top #c99a5c;
+@define-color hc_title_bottom #9c6b37;
+
+@define-color theme_bg_color @hc_bg;
+@define-color theme_fg_color @hc_fg;
+@define-color theme_base_color @hc_base;
+@define-color theme_selected_bg_color @hc_orange;
+@define-color theme_selected_fg_color #ffffff;
+
+window, .background, dialog { background-color: @hc_bg; color: @hc_fg; }
+
+headerbar, .titlebar:not(headerbar) {
+  background-image: linear-gradient(to bottom, @hc_title_top, @hc_title_bottom);
+  background-color: @hc_title_bottom;
+  border-color: #6f4b25;
+  color: #ffffff;
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.25);
+}
+headerbar:backdrop, .titlebar:backdrop {
+  background-image: linear-gradient(to bottom, #d9bd98, #bf9a6e);
+  color: rgba(255, 255, 255, 0.8);
+}
+headerbar .title, headerbar label { color: #ffffff; font-weight: bold; }
+headerbar .subtitle { color: rgba(255, 255, 255, 0.8); }
+headerbar button { color: #ffffff; }
+headerbar button:hover { background-image: linear-gradient(rgba(255,255,255,0.25), rgba(255,255,255,0.1)); }
+headerbar entry { color: @hc_fg; }
+
+button {
+  background-image: linear-gradient(to bottom, #faf8f6, #e2dbd3);
+  border-color: @hc_border;
+  border-radius: 4px;
+  box-shadow: inset 0 1px #ffffff;
+}
+button:hover { background-image: linear-gradient(to bottom, #fffefd, #ece6df); border-color: #9a8e80; }
+button:active, button:checked { background-image: linear-gradient(to bottom, #d8cfc4, #e6dfd7); }
+button.suggested-action { background-image: linear-gradient(to bottom, #e9ac2e, @hc_orange); border-color: @hc_orange_dark; color: #ffffff; }
+
+entry { border-color: @hc_border; border-radius: 3px; }
+entry:focus { border-color: @hc_orange; box-shadow: inset 0 0 0 1px @hc_orange; }
+
+*:selected, selection, row:selected, treeview.view:selected,
+menuitem:hover, modelbutton:hover, menu menuitem:hover {
+  background-color: @hc_orange;
+  color: #ffffff;
+}
+
+progressbar progress, scale highlight, levelbar block.filled {
+  background-image: linear-gradient(to bottom, #e9ac2e, @hc_orange);
+  border-color: @hc_orange_dark;
+}
+switch:checked { background-color: @hc_orange; border-color: @hc_orange_dark; }
+checkbutton check:checked, radiobutton radio:checked,
+check:checked, radio:checked {
+  background-image: linear-gradient(to bottom, #e9ac2e, @hc_orange);
+  border-color: @hc_orange_dark;
+  color: #ffffff;
+}
+
+menubar { background-color: @hc_bg; border-bottom: 1px solid #d6cec5; }
+menu, .menu, popover, .popup { background-color: #f7f4f1; }
+notebook > header { background-color: #e3ddd6; }
+notebook > header tab:checked { background-color: @hc_bg; box-shadow: inset 0 3px @hc_orange; }
+scrollbar slider { background-color: #c4b8a8; }
+scrollbar slider:hover { background-color: @hc_orange; }
+.sidebar, placessidebar, stacksidebar { background-color: #e6dfd7; }
+link, *:link { color: #b35d00; }

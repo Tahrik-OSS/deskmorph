@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a33"/><stop offset="1" stop-color="#050b18"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#2a5aa8" stop-opacity="0.55"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4fa3f7"/><stop offset="1" stop-color="#0a5bd3"/>
+    </linearGradient>
+    <linearGradient id="p2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7cc0ff"/><stop offset="1" stop-color="#1f6fe0"/>
+    </linearGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#bg)"/>
+  <ellipse cx="1920" cy="1180" rx="1500" ry="900" fill="url(#glow)"/>
+  <g transform="translate(1920 1130)" opacity="0.95">
+    <path d="M0 -520 C 260 -420 420 -180 380 120 C 200 40 60 -160 0 -520Z" fill="url(#p1)"/>
+    <path d="M0 -520 C -260 -420 -420 -180 -380 120 C -200 40 -60 -160 0 -520Z" fill="url(#p2)"/>
+    <path d="M380 120 C 330 380 120 520 -40 540 C 60 360 220 200 380 120Z" fill="url(#p2)" opacity="0.9"/>
+    <path d="M-380 120 C -330 380 -120 520 40 540 C -60 360 -220 200 -380 120Z" fill="url(#p1)" opacity="0.9"/>
+  </g>
+</svg>

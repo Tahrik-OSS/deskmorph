@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "comment": "Pinned third-party assets. Every download is verified against sha256 before use. 'mirrors' are tried in order after 'url'.",
+  "assets": {
+    "whitesur-gtk": {
+      "title": "WhiteSur GTK + Shell theme",
+      "license": "MIT",
+      "homepage": "https://github.com/vinceliuice/WhiteSur-gtk-theme",
+      "url": "https://codeload.github.com/vinceliuice/WhiteSur-gtk-theme/tar.gz/2026-09-10",
+      "sha256": "65516c8f45da45c602471e31b4de0b6e9aed6eb3fc3820df16161d077245a1a2",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "extract_inner_tar", "from": "release/WhiteSur-Light.tar.xz", "to": "themes"},
+        {"op": "extract_inner_tar", "from": "release/WhiteSur-Dark.tar.xz", "to": "themes"}
+      ],
+      "provides": ["themes/WhiteSur-Light", "themes/WhiteSur-Dark"]
+    },
+    "whitesur-icons": {
+      "title": "WhiteSur icon theme",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/vinceliuice/WhiteSur-icon-theme",
+      "url": "https://codeload.github.com/vinceliuice/WhiteSur-icon-theme/tar.gz/2026-09-10",
+      "sha256": "406c9cd59705583f1754b0eaca96cc48bafda042b88ef143f16d8ae1820ecd95",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "run_script", "script": "install.sh", "args": ["-d", "{icons}"]}
+      ],
+      "provides": ["icons/WhiteSur", "icons/WhiteSur-dark"]
+    },
+    "whitesur-cursors": {
+      "title": "WhiteSur cursors",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/vinceliuice/WhiteSur-cursors",
+      "url": "https://codeload.github.com/vinceliuice/WhiteSur-cursors/tar.gz/e190baf618ed95ee217d2fd45589bd309b37672b",
+      "sha256": "35c817c2c26bc4d2c06801cfe6c924a068ad771d3846c5203b04d1c893dd5664",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "copy_dir", "from": "dist", "to": "icons", "name": "WhiteSur-cursors"}
+      ],
+      "provides": ["icons/WhiteSur-cursors"]
+    },
+    "whitesur-wallpaper-light": {
+      "title": "WhiteSur wallpaper (light)",
+      "license": "MIT",
+      "homepage": "https://github.com/vinceliuice/WhiteSur-wallpapers",
+      "url": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-wallpapers/5c1d7ca20b8de0a7efe443792c19e49277262e02/2k/WhiteSur-light.jpg",
+      "sha256": "cec8475142866588a52620e34676ff7d29809bd0c0f61145efd6121928c97a52",
+      "format": "file",
+      "install": [{"op": "copy_file", "to": "backgrounds", "name": "cupertino-light.jpg"}],
+      "provides": ["backgrounds/cupertino-light.jpg"]
+    },
+    "whitesur-wallpaper-dark": {
+      "title": "WhiteSur wallpaper (dark)",
+      "license": "MIT",
+      "homepage": "https://github.com/vinceliuice/WhiteSur-wallpapers",
+      "url": "https://raw.githubusercontent.com/vinceliuice/WhiteSur-wallpapers/5c1d7ca20b8de0a7efe443792c19e49277262e02/2k/WhiteSur-dark.jpg",
+      "sha256": "a731965c82309d366f5a50c93b5c90494564ebf27e7a5ba917bc5b7074435b58",
+      "format": "file",
+      "install": [{"op": "copy_file", "to": "backgrounds", "name": "cupertino-dark.jpg"}],
+      "provides": ["backgrounds/cupertino-dark.jpg"]
+    },
+    "inter-font": {
+      "title": "Inter font",
+      "license": "OFL-1.1",
+      "homepage": "https://rsms.me/inter/",
+      "url": "http://deb.debian.org/debian/pool/main/f/fonts-inter/fonts-inter_4.1%2bds-1_all.deb",
+      "mirrors": ["https://snapshot.debian.org/archive/debian/20250101T000000Z/pool/main/f/fonts-inter/fonts-inter_4.1%2bds-1_all.deb"],
+      "sha256": "a4dbb3dc2f8b012a881cd2be5b39e14b779a69dc9c1688eb15a8ea13f33fcb96",
+      "format": "deb",
+      "install": [
+        {"op": "copy_dir", "from": "usr/share/fonts/opentype/inter", "to": "fonts", "name": "deskmorph-inter"}
+      ],
+      "provides": ["fonts/deskmorph-inter"]
+    },
+    "fluent-gtk": {
+      "title": "Fluent GTK + Shell theme",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/vinceliuice/Fluent-gtk-theme",
+      "url": "https://codeload.github.com/vinceliuice/Fluent-gtk-theme/tar.gz/2025-04-17",
+      "sha256": "bedc51e07ca4edaeb3bdd50e9e2a27c10f1b049f460b10e3b5668d11ff2b03cd",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "run_script", "script": "install.sh", "args": ["-d", "{themes}", "-c", "light", "-s", "standard"]},
+        {"op": "run_script", "script": "install.sh", "args": ["-d", "{themes}", "-c", "dark", "-s", "standard"]}
+      ],
+      "provides": ["themes/Fluent-Light", "themes/Fluent-Dark"]
+    },
+    "fluent-cursors": {
+      "title": "Fluent cursors",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/vinceliuice/Fluent-icon-theme",
+      "url": "https://codeload.github.com/vinceliuice/Fluent-icon-theme/tar.gz/2026-07-27",
+      "sha256": "24a8aca29a5b652a0e60ff8e5f12b86fe4b9c4c969565fad7c3fa7c1742b3631",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "copy_dir", "from": "cursors/dist", "to": "icons", "name": "Fluent-cursors"},
+        {"op": "copy_dir", "from": "cursors/dist-dark", "to": "icons", "name": "Fluent-dark-cursors"}
+      ],
+      "provides": ["icons/Fluent-cursors", "icons/Fluent-dark-cursors"]
+    },
+    "win11-icons": {
+      "title": "Win11 icon theme",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/yeyushengfan258/Win11-icon-theme",
+      "url": "https://codeload.github.com/yeyushengfan258/Win11-icon-theme/tar.gz/a5b460a407da143b32f19a503d7fcebb3edf2371",
+      "sha256": "358479b3113a96604eecf6a94ee099f72e8d46431242c7766c80c51db8bc981a",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "run_script", "script": "install.sh", "args": ["-d", "{icons}"]}
+      ],
+      "provides": ["icons/Win11", "icons/Win11-dark"]
+    },
+    "xp-gtk": {
+      "title": "Windows XP Luna clone (B00merang)",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/B00merang-Project/Windows-XP",
+      "url": "https://codeload.github.com/B00merang-Project/Windows-XP/tar.gz/3.1",
+      "sha256": "0fbfa168c00245584d23f8a9f4be61cd46a2e44060ec9d592cfd25bc5ba97357",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "copy_dir", "from": "Windows XP Luna", "to": "themes", "name": "Windows XP Luna"}
+      ],
+      "provides": ["themes/Windows XP Luna"]
+    },
+    "xp-icons": {
+      "title": "Windows XP icon clone (B00merang)",
+      "license": "GPL-3.0",
+      "homepage": "https://github.com/B00merang-Artwork/Windows-XP",
+      "url": "https://codeload.github.com/B00merang-Artwork/Windows-XP/tar.gz/3.1",
+      "sha256": "ba6ab8fc60cd89101d8302b7f392f2aac715582da31aa370da5d569ad6e29d66",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "copy_dir", "from": ".", "to": "icons", "name": "Windows XP"}
+      ],
+      "provides": ["icons/Windows XP"]
+    },
+    "chicago95": {
+      "title": "Chicago95 theme, icons, cursors and sounds",
+      "license": "GPL-3.0 / MIT",
+      "homepage": "https://github.com/grassmunk/Chicago95",
+      "url": "https://codeload.github.com/grassmunk/Chicago95/tar.gz/v3.0.1",
+      "sha256": "ddf0e35c00899ce0cea752db09f71d1e28ec3caf15e0653838c0d7b3bc5e043a",
+      "format": "tar.gz",
+      "strip": 1,
+      "install": [
+        {"op": "copy_dir", "from": "Theme/Chicago95", "to": "themes", "name": "Chicago95"},
+        {"op": "copy_dir", "from": "Icons/Chicago95", "to": "icons", "name": "Chicago95"},
+        {"op": "copy_dir", "from": "Cursors/Chicago95 Standard Cursors", "to": "icons", "name": "Chicago95 Standard Cursors"},
+        {"op": "copy_dir", "from": "sounds/Chicago95", "to": "sounds", "name": "Chicago95"}
+      ],
+      "provides": ["themes/Chicago95", "icons/Chicago95", "icons/Chicago95 Standard Cursors", "sounds/Chicago95"]
+    },
+    "gnome-colors-common": {
+      "title": "GNOME-Colors common icons (Debian)",
+      "license": "GPL-2.0",
+      "homepage": "https://packages.debian.org/gnome-colors-common",
+      "url": "http://deb.debian.org/debian/pool/main/g/gnome-colors/gnome-colors-common_5.5.1-2.1_all.deb",
+      "sha256": "8d4ebf2fcf8f370df0f43076a67808307774672b249784a59cb5492d3a3e0673",
+      "format": "deb",
+      "install": [
+        {"op": "copy_dir", "from": "usr/share/icons/gnome-colors-common", "to": "icons", "name": "gnome-colors-common"}
+      ],
+      "provides": ["icons/gnome-colors-common"]
+    },
+    "gnome-human-icons": {
+      "title": "GNOME-Colors Human icons (Debian)",
+      "license": "GPL-2.0",
+      "homepage": "https://packages.debian.org/gnome-human-icon-theme",
+      "url": "http://deb.debian.org/debian/pool/main/g/gnome-colors/gnome-human-icon-theme_5.5.1-2.1_all.deb",
+      "sha256": "86c568bf3fa5efb32ce467e66c5381f9c17692f48a2d1538206b2b683ccbe8e9",
+      "format": "deb",
+      "install": [
+        {"op": "copy_dir", "from": "usr/share/icons/gnome-human", "to": "icons", "name": "gnome-human"}
+      ],
+      "provides": ["icons/gnome-human"]
+    },
+    "dmz-cursors": {
+      "title": "DMZ cursors (Debian)",
+      "license": "CC-BY-SA-3.0",
+      "homepage": "https://packages.debian.org/dmz-cursor-theme",
+      "url": "http://deb.debian.org/debian/pool/main/d/dmz-cursor-theme/dmz-cursor-theme_0.4.5.2_all.deb",
+      "sha256": "4dbbd42fdc3ec30be725b6994b0b428e69c575e01811f051851df679da3b6dfe",
+      "format": "deb",
+      "install": [
+        {"op": "copy_dir", "from": "usr/share/icons/DMZ-White", "to": "icons", "name": "DMZ-White"}
+      ],
+      "provides": ["icons/DMZ-White"]
+    },
+    "human-classic": {
+      "title": "Human Classic theme (bundled with DeskMorph)",
+      "license": "GPL-3.0",
+      "format": "bundled",
+      "install": [
+        {"op": "copy_bundled", "from": "themes/Human-Classic", "to": "themes", "name": "Human-Classic"}
+      ],
+      "provides": ["themes/Human-Classic"]
+    },
+    "deskmorph-art": {
+      "title": "DeskMorph wallpapers and start button icons (bundled)",
+      "license": "CC0-1.0",
+      "format": "bundled",
+      "install": [
+        {"op": "copy_bundled", "from": "wallpapers", "to": "backgrounds", "name": "."},
+        {"op": "copy_bundled", "from": "icons", "to": "state", "name": "icons"}
+      ],
+      "provides": ["backgrounds/redmond11-light.svg", "state/icons/start-redmond11.svg"]
+    }
+  }
+}

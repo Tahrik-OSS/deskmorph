@@ -1,0 +1,15 @@
+/* Redmond 11 start menu — DeskMorph overlay on top of the Fluent Shell theme. */
+.popup-menu.arcmenu-menu .popup-menu-content {
+  border-radius: 8px;
+  padding: 18px 14px 10px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+.popup-menu.arcmenu-menu .popup-menu-item,
+.popup-menu.arcmenu-menu StButton { border-radius: 4px; }
+.popup-menu.arcmenu-menu StEntry {
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 2px solid #0a64d8;
+  padding: 6px 12px;
+}
+.popup-menu.arcmenu-menu .popup-separator-menu-item StLabel { font-weight: 600; }

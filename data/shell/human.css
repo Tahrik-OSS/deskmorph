@@ -1,0 +1,131 @@
+/* Human-Classic GNOME Shell theme — part of DeskMorph (GPL-3.0).
+ * Appended to the stock light Shell theme by DeskMorph; restyles it after the GNOME 2
+ * era Ubuntu "Human" look: light beige panels with dark text, beige menus
+ * with orange highlights. */
+
+stage { font-family: "DejaVu Sans", sans-serif; font-size: 10pt; }
+
+/* ---------- top panel ---------- */
+#panel {
+  background-color: #dcd5cc;
+  background-gradient-direction: vertical;
+  background-gradient-start: #ede8e2;
+  background-gradient-end: #d3cbc1;
+  border-bottom: 1px solid #a89f94;
+  height: 26px;
+  font-weight: normal;
+}
+#panel .panel-button,
+#panel .panel-button .system-status-icon,
+#panel .panel-button .clock { color: #1e1a16; }
+#panel .panel-button {
+  -natural-hpadding: 8px;
+  -minimum-hpadding: 4px;
+  border-radius: 3px;
+  box-shadow: none;
+  background-color: transparent;
+}
+#panel .panel-button:hover { background-color: rgba(209, 148, 12, 0.25); }
+#panel .panel-button:active, #panel .panel-button:checked, #panel .panel-button:focus {
+  background-color: #d1940c;
+  color: #ffffff;
+}
+
+/* ---------- menus (Applications, Places, System, all popups) ---------- */
+.popup-menu-content, .candidate-popup-content {
+  background-color: #efebe7;
+  color: #101010;
+  border: 1px solid #8f857a;
+  border-radius: 3px;
+  padding: 3px 0;
+  box-shadow: 1px 2px 6px rgba(0, 0, 0, 0.35);
+}
+.popup-menu .popup-menu-item { color: #101010; border-radius: 0; padding: 5px 14px; }
+.popup-menu .popup-menu-item:hover, .popup-menu .popup-menu-item:focus,
+.popup-menu .popup-menu-item:selected, .popup-menu .popup-menu-item.selected,
+.popup-menu .popup-menu-item:checked {
+  background-color: #d1940c;
+  background-gradient-direction: vertical;
+  background-gradient-start: #e6a83a;
+  background-gradient-end: #c4870a;
+  color: #ffffff;
+}
+.popup-menu .popup-sub-menu { background-color: #f7f4f1; box-shadow: none; border-radius: 0; }
+.popup-separator-menu-item .popup-separator-menu-item-separator { background-color: #c9bfb3; }
+.popup-menu .popup-menu-arrow, .popup-menu .popup-menu-icon { color: inherit; }
+
+/* apps-menu: two-column Applications menu */
+.apps-menu { min-width: 220px; }
+.apps-menu .popup-menu-item.selected { background-color: #d1940c; color: #fff; }
+
+/* ---------- bottom panel (window-list extension) ----------
+ * Extension stylesheets outrank the theme in GNOME Shell, so only properties
+ * the extension leaves unset are overridden here. */
+#panel.bottom-panel.solid, StWidget.bottom-panel {
+  /* The extension forces background-color: #000 from its own (higher
+   * priority) stylesheet but never sets an image, so paint with one. */
+  background-image: url("{state}/icons/human-panel.svg");
+  background-size: cover;
+  height: 28px;
+}
+StWidget.window-button > StWidget {
+  color: #101010;
+  background-color: #e8e2db;
+  border: 1px solid #a89f94;
+  border-radius: 2px;
+  padding: 2px 8px;
+}
+StWidget.window-button:hover > StWidget { background-color: #f4efe9; }
+StWidget.window-button:active > StWidget,
+StWidget.window-button.focused > StWidget {
+  color: #ffffff;
+  background-color: #d1940c;
+  background-gradient-direction: vertical;
+  background-gradient-start: #e6a83a;
+  background-gradient-end: #c4870a;
+  border-color: #a46f00;
+}
+StWidget.window-button.minimized > StWidget { color: #6f675e; background-color: #dcd5cc; }
+.window-list-workspace-indicator StWidget.workspace {
+  background-color: #e8e2db;
+  border: 1px solid #8f857a;
+  border-radius: 0;
+}
+.window-list-workspace-indicator StWidget.workspace.active { background-color: #d1940c; }
+.window-list-workspace-indicator .status-label { color: #101010; }
+
+.button:focus, .modal-dialog-button:focus { border-color: #d1940c; }
+.toggle-switch:checked { background-color: #d1940c; }
+.slider { -barlevel-active-background-color: #d1940c; }
+.calendar-day:selected, .calendar-today:selected { background-color: #d1940c; color: #fff; }
+
+/* ---------- bottom panel task buttons: raised GNOME 2 buttons ----------
+ * Dash to Panel leaves these properties unset, so the theme can draw them. */
+#dashtopanelScrollview .overview-tile .dtp-container {
+  background-image: url("{state}/icons/human-task.svg");
+  background-size: cover;
+  margin: 0 1px;
+}
+/* The focused window's button is tinted by Dash to Panel's focus highlight
+ * (see task_buttons() in tools/gen_layouts.py). */
+#dashtopanelScrollview .overview-tile .overview-label { color: #101010; }
+
+/* GNOME 2 had no Activities button: Applications and Places start the panel.
+ * St cannot hide an actor from CSS, so the button is shrunk to nothing. */
+#panel .panel-button#panelActivities {
+  -natural-hpadding: 0;
+  -minimum-hpadding: 0;
+  padding: 0;
+  margin: 0;
+  border-width: 0;
+  box-shadow: none;
+  background-color: transparent;
+}
+#panel .panel-button#panelActivities StBoxLayout { padding: 0; spacing: 0; }
+#panel .panel-button#panelActivities .workspace-dot {
+  min-width: 0;
+  min-height: 0;
+  width: 0;
+  height: 0;
+  background-color: transparent;
+}

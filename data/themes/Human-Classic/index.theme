@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Human-Classic
+Comment=Warm brown and orange look inspired by early GNOME 2 Ubuntu releases. Part of DeskMorph.
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Human-Classic
+IconTheme=gnome-human
+CursorTheme=DMZ-White
+ButtonLayout=:minimize,maximize,close
