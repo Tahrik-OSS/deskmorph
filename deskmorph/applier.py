@@ -126,7 +126,16 @@ def split_ini_by_dir(text: str) -> dict[str, str]:
     return out
 
 
-STOCK_SHELL_GRESOURCE = Path("/usr/share/gnome-shell/gnome-shell-theme.gresource")
+STOCK_SHELL_GRESOURCE = Path("usr/share/gnome-shell/gnome-shell-theme.gresource")
+
+
+def _stock_shell_gresource() -> Path | None:
+    """The host's stock Shell theme. Inside a Flatpak the host's /usr is under /run/host."""
+    for root in sysdeps.host_roots():
+        path = root / STOCK_SHELL_GRESOURCE
+        if path.is_file():
+            return path
+    return None
 
 
 def _stock_shell_css(variant: str = "light") -> str:
@@ -134,11 +143,12 @@ def _stock_shell_css(variant: str = "light") -> str:
     the Shell resolves itself, so the text can be reused as-is."""
     from gi.repository import Gio
 
-    if not STOCK_SHELL_GRESOURCE.is_file():
+    gresource = _stock_shell_gresource()
+    if gresource is None:
         raise FileNotFoundError(
-            f"GNOME Shell's stock theme ({STOCK_SHELL_GRESOURCE}) is missing. "
+            f"GNOME Shell's stock theme (/{STOCK_SHELL_GRESOURCE}) is missing. "
             "Is GNOME Shell installed?")
-    res = Gio.Resource.load(str(STOCK_SHELL_GRESOURCE))
+    res = Gio.Resource.load(str(gresource))
     data = res.lookup_data(f"/org/gnome/shell/theme/gnome-shell-{variant}.css",
                            Gio.ResourceLookupFlags.NONE)
     return data.get_data().decode()

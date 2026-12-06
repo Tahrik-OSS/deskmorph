@@ -2,4 +2,4 @@
 
 APP_ID = "io.github.Tahrik_OSS.DeskMorph"
 APP_NAME = "DeskMorph"
-VERSION = "0.1.3"
+VERSION = "0.1.4"

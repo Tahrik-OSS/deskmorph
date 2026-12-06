@@ -68,6 +68,9 @@
     <internet>first-run</internet>
   </requires>
   <releases>
+    <release version="0.1.4" date="2026-12-06">
+      <description><p>Flatpak fix: Luna, Classic 98 and Human can be applied again. The app now finds the host's GNOME Shell theme and system-wide extensions from inside the sandbox.</p></description>
+    </release>
     <release version="0.1.3" date="2026-12-06">
       <description><p>Flatpak fixes: switching looks no longer fails after a long download, and the app uses the GNOME 51 runtime.</p></description>
     </release>

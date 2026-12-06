@@ -7,6 +7,17 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-06
+
+### Fixed
+
+- Flatpak: applying Luna, Classic 98 or Human failed with "GNOME Shell's stock theme
+  (/usr/share/gnome-shell/gnome-shell-theme.gresource) is missing". Inside the sandbox the
+  host's files are under `/run/host`, and the app now looks there.
+- Flatpak: extensions installed system-wide on the host (for example from Debian packages)
+  are now detected, so they are not downloaded a second time.
+- The preview dialog no longer calls the screenshots "layout sketches".
+
 ## [0.1.3] - 2026-12-06
 
 ### Fixed
@@ -70,7 +81,8 @@ First public release.
   quick-switch menu for the top bar.
 - Debian package and Flatpak manifest.
 
-[Unreleased]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/Tahrik-OSS/deskmorph/compare/v0.1.0...v0.1.1

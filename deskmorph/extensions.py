@@ -19,7 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 
-from . import paths
+from . import paths, sysdeps
 from .dconf import Dconf, gv_strv, parse_strv
 
 Progress = Callable[[str], None]
@@ -63,6 +63,11 @@ class ExtInfo:
     enabled: bool
     has_error: bool
     user: bool
+
+
+def _system_extension_dirs() -> list[Path]:
+    """System-wide extension folders of the host (under /run/host inside a Flatpak)."""
+    return [root / "usr/share/gnome-shell/extensions" for root in sysdeps.host_roots()]
 
 
 class ShellExtensions:
@@ -126,7 +131,7 @@ class ShellExtensions:
         out = {}
         enabled = set(self.enabled())
         for root, user in ((paths.extensions_dir(), True),
-                           (Path("/usr/share/gnome-shell/extensions"), False)):
+                           *((d, False) for d in _system_extension_dirs())):
             if root.is_dir():
                 for d in root.iterdir():
                     out.setdefault(d.name, ExtInfo(d.name, 0, d.name in enabled, False, user))
@@ -140,7 +145,7 @@ class ShellExtensions:
     def on_disk(self, uuid: str) -> bool:
         """True if the extension is unpacked, even if GNOME Shell has not loaded it yet."""
         return any((root / uuid / "metadata.json").is_file()
-                   for root in (paths.extensions_dir(), Path("/usr/share/gnome-shell/extensions")))
+                   for root in (paths.extensions_dir(), *_system_extension_dirs()))
 
     def install(self, uuid: str, progress: Progress | None = None) -> None:
         """Download and unpack an extension. GNOME Shell loads it at the next login."""

@@ -451,7 +451,7 @@ class MainWindow(Adw.ApplicationWindow):
         pic.set_vexpand(True)
         box.append(pic)
         note = Gtk.Label(wrap=True, xalign=0, label=(
-            f"{profile.description}\nLayout sketch; real colours and icons come from the "
+            f"{profile.description}\nScreenshot of this look. Colours and icons come from the "
             "open-source themes listed under About."))
         note.add_css_class("dim-label")
         box.append(note)

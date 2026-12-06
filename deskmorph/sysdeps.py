@@ -45,8 +45,9 @@ class SysDepError(RuntimeError):
     pass
 
 
-def _roots() -> list[Path]:
-    # Inside a Flatpak the host's /usr is visible under /run/host (if shared).
+def host_roots() -> list[Path]:
+    """Roots to search for host files. Inside a Flatpak the host's /usr is visible
+    under /run/host (if shared)."""
     roots = [Path("/")]
     if os.path.exists("/.flatpak-info"):
         roots.insert(0, Path("/run/host"))
@@ -54,7 +55,7 @@ def _roots() -> list[Path]:
 
 
 def typelib_installed(name: str) -> bool:
-    return any((root / d / name).is_file() for root in _roots() for d in _TYPELIB_DIRS)
+    return any((root / d / name).is_file() for root in host_roots() for d in _TYPELIB_DIRS)
 
 
 def gmenu_installed() -> bool:

@@ -557,6 +557,25 @@ class X11FramesTests(unittest.TestCase):
             popen.assert_not_called()
 
 
+class HostRootTests(unittest.TestCase):
+    """Inside a Flatpak, host files are found under /run/host."""
+
+    def test_stock_shell_gresource_under_host_root(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            host = Path(tmp) / "run-host"
+            res = host / applier.STOCK_SHELL_GRESOURCE
+            res.parent.mkdir(parents=True)
+            res.write_bytes(b"")
+            with mock.patch.object(sysdeps, "host_roots", return_value=[host, Path(tmp) / "none"]):
+                self.assertEqual(applier._stock_shell_gresource(), res)
+            with mock.patch.object(sysdeps, "host_roots", return_value=[Path(tmp) / "none"]):
+                self.assertIsNone(applier._stock_shell_gresource())
+
+    def test_host_roots_in_flatpak(self):
+        with mock.patch.object(sysdeps.os.path, "exists", side_effect=lambda p: p == "/.flatpak-info"):
+            self.assertEqual(sysdeps.host_roots(), [Path("/run/host"), Path("/")])
+
+
 class ShellShimTests(unittest.TestCase):
     """Install scripts must see the host Shell version even without gnome-shell (Flatpak)."""
 
