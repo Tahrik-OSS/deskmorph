@@ -21,7 +21,11 @@ GMENU_PACKAGE = "gir1.2-gmenu-3.0"
 GMENU_EXTENSIONS = (
     "arcmenu@arcmenu.com",
     "apps-menu@gnome-shell-extensions.gcampax.github.com",
+    "deskmorph-menu@deskmorph.github.io",
 )
+# Desktop Icons NG makes thumbnails with GnomeDesktop 3.
+GNOME_DESKTOP_PACKAGE = "gir1.2-gnomedesktop-3.0"
+GNOME_DESKTOP_EXTENSIONS = ("ding@rastersoft.com",)
 _TYPELIB_DIRS = (
     "usr/lib/x86_64-linux-gnu/girepository-1.0",
     "usr/lib/aarch64-linux-gnu/girepository-1.0",
@@ -49,9 +53,26 @@ def _roots() -> list[Path]:
     return roots
 
 
+def typelib_installed(name: str) -> bool:
+    return any((root / d / name).is_file() for root in _roots() for d in _TYPELIB_DIRS)
+
+
 def gmenu_installed() -> bool:
-    return any((root / d / "GMenu-3.0.typelib").is_file()
-               for root in _roots() for d in _TYPELIB_DIRS)
+    return typelib_installed("GMenu-3.0.typelib")
+
+
+def gnome_desktop_installed() -> bool:
+    return typelib_installed("GnomeDesktop-3.0.typelib")
+
+
+def missing_packages(extensions: list[str]) -> list[str]:
+    """System packages the given extensions need that are not installed."""
+    missing = []
+    if needs_gmenu(extensions) and not gmenu_installed():
+        missing.append(GMENU_PACKAGE)
+    if any(u in GNOME_DESKTOP_EXTENSIONS for u in extensions) and not gnome_desktop_installed():
+        missing.append(GNOME_DESKTOP_PACKAGE)
+    return missing
 
 
 def needs_gmenu(extensions: list[str]) -> bool:
@@ -144,13 +165,3 @@ def install(names: list[str], progress: Progress | None = None) -> None:
         _install_pkexec(names)
     except SysDepError as exc:
         raise SysDepError(f"PackageKit: {pk_error}; pkexec: {exc}") from exc
-
-
-def ensure_gmenu(progress: Progress | None = None) -> bool:
-    """Install the GMenu typelib if missing. Returns True if it was installed now."""
-    if gmenu_installed():
-        return False
-    install([GMENU_PACKAGE], progress)
-    if not gmenu_installed() and not os.path.exists("/.flatpak-info"):
-        raise SysDepError(f"{GMENU_PACKAGE} was not installed")
-    return True

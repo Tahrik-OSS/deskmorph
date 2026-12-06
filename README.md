@@ -72,8 +72,10 @@ reverse at any moment.
 
 - GNOME Shell 45 or newer, on Wayland or X11. Layouts are tuned for GNOME 48 (Debian 13).
 - Python 3.11+, PyGObject, GTK 4, libadwaita 1.5+ and `dconf`.
-- `gir1.2-gmenu-3.0` for the start menus and the Applications menu. The .deb depends on it.
-  Otherwise DeskMorph installs it through PackageKit the first time a look needs it.
+- `gir1.2-gmenu-3.0` for the start menus and `gir1.2-gnomedesktop-3.0` for desktop icons.
+  The .deb depends on both. Otherwise DeskMorph installs them through PackageKit the first
+  time a look needs them.
+- The classic cascading menus of Luna, Classic 98 and Human need GNOME 48 or newer.
 - Internet access the first time you use each look.
 
 ## Install DeskMorph
@@ -144,7 +146,8 @@ deskmorph install-quick-switch      # add a look menu to the top bar or taskbar
 | GTK 3 apps, window borders | `org.gnome.desktop.interface gtk-theme` |
 | GTK 4 / libadwaita apps | Theme CSS copied into `~/.config/gtk-4.0` (can be turned off in the menu) |
 | Top bar, menus, overview | User Themes extension with a generated Shell theme per look: the upstream theme plus DeskMorph's panel and start-menu styling (`data/shell/<look>.css`) |
-| Dock, taskbar, start menu, desktop icons | Dash to Dock, Dash to Panel, ArcMenu, apps-menu, places-menu, Global Menu, Just Perfection, Desktop Icons NG |
+| Dock, taskbar, start menu, desktop icons | Dash to Dock, Dash to Panel, ArcMenu, Global Menu, Just Perfection, Desktop Icons NG |
+| Classic menus | DeskMorph Classic Menus, a bundled Shell extension with real cascading menus: the single-column Start menu of Classic 98, the two-column Start menu of Luna, and the Applications, Places and System menus of Human |
 | Icons, cursor, fonts, wallpaper, sounds | GNOME settings via `dconf` |
 
 Shell extensions are installed through GNOME Shell's own installer

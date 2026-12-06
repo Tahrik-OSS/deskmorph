@@ -1,0 +1,138 @@
+/* DeskMorph Classic Menus. Part of DeskMorph (GPL-3.0-or-later).
+ * The start buttons themselves are styled by each look's Shell theme. */
+
+.dm-overlay { background-color: transparent; }
+.dm-menu { font-size: 9pt; }
+.dm-item { spacing: 8px; padding: 3px 18px 3px 6px; }
+.dm-item-icon { icon-size: 16px; }
+.dm-arrow { padding-left: 14px; font-size: 7pt; }
+.dm-item:insensitive { color: #808080; }
+.dm-separator { height: 2px; margin: 3px 2px; }
+.dm-button-box { spacing: 4px; }
+.dm-button-icon { icon-size: 18px; }
+
+/* ------------------------------------------------------------ Classic 98 */
+
+.dm-win98 .dm-menu {
+  background-color: #c0c0c0;
+  color: #000000;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #ffffff #000000 #000000 #ffffff;
+  box-shadow: inset -1px -1px 0 0 #808080, inset 1px 1px 0 0 #dfdfdf;
+  padding: 2px;
+}
+.dm-win98 .dm-win98-root { padding: 2px; spacing: 0; }
+.dm-win98 .dm-win98-list { border-width: 0; box-shadow: none; padding: 0; }
+.dm-win98 .dm-win98-banner {
+  width: 26px;
+  background-color: #000080;
+  background-repeat: no-repeat;
+}
+.dm-win98 .dm-win98-list .dm-item { padding: 4px 22px 4px 6px; spacing: 10px; min-height: 30px; }
+.dm-win98 .dm-win98-list .dm-item-icon { icon-size: 24px; }
+.dm-win98 .dm-item:hover, .dm-win98 .dm-item:open { background-color: #000080; color: #ffffff; }
+.dm-win98 .dm-separator {
+  background-color: #808080;
+  border-bottom: 1px solid #ffffff;
+  height: 1px;
+  margin: 3px 2px;
+}
+
+/* ---------------------------------------------------------------- Luna */
+
+.dm-xp .dm-menu {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #0d3ca8;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  padding: 1px 0;
+}
+.dm-xp .dm-item:hover, .dm-xp .dm-item:open { background-color: #316ac5; color: #ffffff; }
+.dm-xp .dm-separator {
+  height: 1px;
+  margin: 4px 8px;
+  background-gradient-direction: horizontal;
+  background-gradient-start: rgba(214, 211, 206, 0);
+  background-gradient-end: #d6d3ce;
+}
+
+.dm-xp .dm-xp-root {
+  border: 2px solid #1c4fc9;
+  border-top-width: 0;
+  border-radius: 8px 8px 0 0;
+  padding: 0;
+  background-color: #1c4fc9;
+}
+.dm-xp .dm-xp-header {
+  spacing: 10px;
+  padding: 8px 10px;
+  border-radius: 7px 7px 0 0;
+  background-gradient-direction: vertical;
+  background-gradient-start: #3c81f3;
+  background-gradient-end: #1854c7;
+  border-bottom: 2px solid #e1781e;
+}
+.dm-xp .dm-xp-avatar {
+  icon-size: 44px;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  background-color: #d3e5fa;
+}
+.dm-xp .dm-xp-user {
+  color: #ffffff;
+  font-size: 13pt;
+  font-weight: bold;
+  text-shadow: 1px 1px 1px #0a246a;
+}
+.dm-xp .dm-xp-body { spacing: 0; }
+.dm-xp .dm-xp-left, .dm-xp .dm-xp-right { border-width: 0; box-shadow: none; padding: 6px 0; }
+.dm-xp .dm-xp-left { background-color: #ffffff; min-width: 210px; }
+.dm-xp .dm-xp-left .dm-item { padding: 4px 10px; }
+.dm-xp .dm-xp-left .dm-item-icon { icon-size: 32px; }
+.dm-xp .dm-xp-right {
+  background-color: #d3e5fa;
+  border-left: 1px solid #95bde7;
+  min-width: 190px;
+}
+.dm-xp .dm-xp-right .dm-item { padding: 4px 10px; }
+.dm-xp .dm-xp-right .dm-item-icon { icon-size: 22px; }
+.dm-xp .dm-xp-right .dm-item-label { color: #0a246a; font-weight: bold; }
+.dm-xp .dm-xp-right .dm-item:hover .dm-item-label { color: #ffffff; }
+.dm-xp .dm-item-subtitle { color: #808080; font-size: 8pt; }
+.dm-xp .dm-item:hover .dm-item-subtitle { color: #dce8fb; }
+.dm-xp .dm-bold { font-weight: bold; }
+.dm-xp .dm-xp-allprograms { padding: 6px 10px; }
+.dm-xp .dm-xp-allprograms .dm-item-label { text-align: right; }
+.dm-xp .dm-xp-allprograms .dm-arrow { color: #2f8a2c; font-size: 10pt; }
+.dm-xp .dm-xp-footer {
+  spacing: 6px;
+  padding: 6px 8px;
+  background-gradient-direction: vertical;
+  background-gradient-start: #3c81f3;
+  background-gradient-end: #1854c7;
+}
+.dm-xp .dm-xp-footer .dm-item { padding: 3px 8px; color: #ffffff; }
+.dm-xp .dm-xp-footer .dm-item-icon { icon-size: 22px; }
+.dm-xp .dm-xp-footer .dm-item:hover { background-color: rgba(255, 255, 255, 0.2); }
+
+/* ------------------------------------------------------------- GNOME 2 */
+
+.dm-gnome2 .dm-menu {
+  background-color: #efebe7;
+  color: #101010;
+  border: 1px solid #a89f94;
+  box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.35);
+  padding: 2px;
+}
+.dm-gnome2 .dm-item { padding: 3px 22px 3px 4px; spacing: 6px; }
+.dm-gnome2 .dm-item-icon { icon-size: 22px; }
+.dm-gnome2 .dm-level-1 .dm-item-icon { icon-size: 22px; }
+.dm-gnome2 .dm-item:hover, .dm-gnome2 .dm-item:open {
+  background-gradient-direction: vertical;
+  background-gradient-start: #e2a51e;
+  background-gradient-end: #c0860a;
+  color: #ffffff;
+  border-radius: 2px;
+}
+.dm-gnome2 .dm-separator { height: 1px; margin: 3px 4px; background-color: #c8bfb4; }

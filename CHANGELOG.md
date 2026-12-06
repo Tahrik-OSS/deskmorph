@@ -9,11 +9,17 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- DeskMorph Classic Menus, a bundled GNOME Shell extension with cascading submenus: a
+  single-column Start menu with banner for Classic 98, a two-column Start menu with user
+  header and "All Programs" for Luna, and Applications, Places and System menus for Human.
+  The previous menus stay in use until GNOME Shell has loaded the extension after one logout.
 - Desktop icons in every look through Desktop Icons NG: home folder and Recycle Bin in
   Luna and Classic 98, Recycle Bin in Redmond 11, drives in Cupertino and Human.
 
 ### Fixed
 
+- Desktop icons: the GnomeDesktop 3 library that Desktop Icons NG needs is now installed on
+  demand (gir1.2-gnomedesktop-3.0).
 - Title bars of X11 (XWayland) windows now follow the new look right away. Mutter's
   frames helper is restarted after every switch, revert and restore.
 - Luna and Classic 98: libadwaita window buttons match the look, Luna inactive title bars

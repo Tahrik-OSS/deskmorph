@@ -22,6 +22,14 @@ JUST_PERFECTION = "just-perfection-desktop@just-perfection"
 # icons on the desktop (home folder, trash, drives)
 DESKTOP_ICONS = "ding@rastersoft.com"
 
+# DeskMorph's own cascading menus (bundled, not downloaded). Each look that
+# uses it names a style and the extensions it replaces; those stay in use
+# until GNOME Shell has loaded the menu (after the next login).
+CLASSIC_MENU = "deskmorph-menu@deskmorph.github.io"
+ARCMENU = "arcmenu@arcmenu.com"
+APPS_MENU = "apps-menu@gnome-shell-extensions.gcampax.github.com"
+PLACES_MENU = "places-menu@gnome-shell-extensions.gcampax.github.com"
+
 # Extensions that only polish a look. If one cannot be installed (the user
 # declines GNOME's dialog, no network), the look is applied without it.
 OPTIONAL_EXTENSIONS = {JUST_PERFECTION, DESKTOP_ICONS}
@@ -56,6 +64,10 @@ class Profile:
     layout: str
     variants: list[Variant]
     base: dict[str, str] = field(default_factory=dict)
+    # DeskMorph Classic Menus style ("win98", "xp", "gnome2") and the
+    # extensions it takes over from once it is loaded
+    classic_menu: str | None = None
+    menu_replaces: list[str] = field(default_factory=list)
 
     def variant(self, vid: str | None) -> Variant:
         if vid is None:
@@ -156,6 +168,8 @@ PROFILES: list[Profile] = [
         extensions=[USER_THEME, "dash-to-panel@jderose9.github.com", "arcmenu@arcmenu.com",
                     DESKTOP_ICONS],
         layout="luna",
+        classic_menu="xp",
+        menu_replaces=[ARCMENU],
         base={
             IFACE + "gtk-theme": "'Windows XP Luna'",
             IFACE + "icon-theme": "'Windows XP'",
@@ -180,6 +194,8 @@ PROFILES: list[Profile] = [
         extensions=[USER_THEME, "dash-to-panel@jderose9.github.com", "arcmenu@arcmenu.com",
                     DESKTOP_ICONS],
         layout="classic98",
+        classic_menu="win98",
+        menu_replaces=[ARCMENU],
         base={
             IFACE + "gtk-theme": "'Chicago95'",
             IFACE + "icon-theme": "'Chicago95'",
@@ -218,6 +234,8 @@ PROFILES: list[Profile] = [
                     "dash-to-panel@jderose9.github.com",
                     JUST_PERFECTION, DESKTOP_ICONS],
         layout="human",
+        classic_menu="gnome2",
+        menu_replaces=[APPS_MENU, PLACES_MENU],
         base={
             IFACE + "gtk-theme": "'Human-Classic'",
             IFACE + "icon-theme": "'gnome-human'",
@@ -263,6 +281,7 @@ def managed_keys() -> list[str]:
 # Whole extension settings directories DeskMorph rewrites per look.
 MANAGED_DIRS = [
     "/org/gnome/shell/extensions/ding/",
+    "/org/gnome/shell/extensions/deskmorph-menu/",
     "/org/gnome/shell/extensions/dash-to-dock/",
     "/org/gnome/shell/extensions/dash-to-panel/",
     "/org/gnome/shell/extensions/arcmenu/",

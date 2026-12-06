@@ -113,6 +113,7 @@ class TempHome(unittest.TestCase):
         self.sys_install = mock.Mock()
         self.sys_patches = [
             mock.patch.object(sysdeps, "gmenu_installed", lambda: self.gmenu),
+            mock.patch.object(sysdeps, "gnome_desktop_installed", lambda: True),
             mock.patch.object(sysdeps, "install", self.sys_install),
             # CI machines have no GNOME Shell, so no stock Shell stylesheet.
             mock.patch.object(applier, "restart_x11_frames", lambda: False),
@@ -364,6 +365,43 @@ class ApplyRestoreTests(TempHome):
         ext.list = lambda: (order.append("ext"), real())[1]
         self.apply(ap, "classic98")
         self.assertEqual(order[:2], ["gmenu", "ext"])
+
+    def test_desktop_icons_library_installed_on_demand(self):
+        _, _, ap = self.make()
+        with mock.patch.object(sysdeps, "gnome_desktop_installed", lambda: False):
+            self.apply(ap, "cupertino")
+        self.sys_install.assert_called_once()
+        self.assertEqual(self.sys_install.call_args[0][0], [sysdeps.GNOME_DESKTOP_PACKAGE])
+
+    def test_classic_menu_keeps_old_menu_until_loaded(self):
+        d, ext, ap = self.make()
+        res = self.apply(ap, "classic98")
+        enabled = parse_strv(d.read("/org/gnome/shell/enabled-extensions"))
+        self.assertIn(profiles.CLASSIC_MENU, enabled)
+        self.assertIn(profiles.ARCMENU, enabled)  # fallback until the next login
+        self.assertIn(applier.MENU_LOGOUT_HINT, res.warnings)
+        self.assertTrue(res.needs_logout)
+        dst = paths.extensions_dir() / profiles.CLASSIC_MENU
+        self.assertTrue((dst / "extension.js").is_file())
+        self.assertTrue((dst / "schemas" / "gschemas.compiled").is_file())
+        self.assertEqual(d.read("/org/gnome/shell/extensions/deskmorph-menu/style"), "'win98'")
+
+    def test_classic_menu_replaces_old_menu_once_loaded(self):
+        d, ext, ap = self.make()
+        applier.install_bundled_extension(profiles.CLASSIC_MENU)
+        ext.installed.add(profiles.CLASSIC_MENU)
+        res = self.apply(ap, "human")
+        enabled = parse_strv(d.read("/org/gnome/shell/enabled-extensions"))
+        self.assertIn(profiles.CLASSIC_MENU, enabled)
+        self.assertNotIn(profiles.APPS_MENU, enabled)
+        self.assertNotIn(profiles.PLACES_MENU, enabled)
+        self.assertNotIn(profiles.APPS_MENU, ext.install_calls)
+        self.assertNotIn(applier.MENU_LOGOUT_HINT, res.warnings)
+        self.assertNotIn(applier.MENU_UPDATE_HINT, res.warnings)
+
+    def test_bundled_extension_copied_only_when_changed(self):
+        self.assertTrue(applier.install_bundled_extension(profiles.CLASSIC_MENU))
+        self.assertFalse(applier.install_bundled_extension(profiles.CLASSIC_MENU))
 
     def test_optional_extension_failure_does_not_block_look(self):
         from deskmorph.extensions import ExtensionError

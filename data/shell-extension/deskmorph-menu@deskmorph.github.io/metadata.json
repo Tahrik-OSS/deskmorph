@@ -1,0 +1,9 @@
+{
+  "uuid": "deskmorph-menu@deskmorph.github.io",
+  "name": "DeskMorph Classic Menus",
+  "description": "Classic cascading menus for DeskMorph looks: a Windows 98 style Start menu, a Windows XP style Start menu and the GNOME 2 Applications, Places and System menus.",
+  "shell-version": ["48", "49"],
+  "url": "https://github.com/Tahrik-OSS/deskmorph",
+  "settings-schema": "org.gnome.shell.extensions.deskmorph-menu",
+  "version": 1
+}

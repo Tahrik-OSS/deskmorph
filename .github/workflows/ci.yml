@@ -27,7 +27,7 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends python3 python3-gi \
-            gir1.2-gtk-4.0 gir1.2-adw-1 dconf-cli appstream desktop-file-utils
+            gir1.2-gtk-4.0 gir1.2-adw-1 dconf-cli libglib2.0-bin appstream desktop-file-utils
       - uses: actions/checkout@v4
       - name: Unit tests
         run: python3 -m unittest discover -s tests -v

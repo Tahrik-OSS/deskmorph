@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.deskmorph-menu"
+          path="/org/gnome/shell/extensions/deskmorph-menu/">
+    <key name="style" type="s">
+      <choices>
+        <choice value="win98"/>
+        <choice value="xp"/>
+        <choice value="gnome2"/>
+      </choices>
+      <default>'win98'</default>
+      <summary>Menu style</summary>
+      <description>win98: single-column Start menu with cascading submenus. xp: two-column Start menu with user header. gnome2: Applications, Places and System menus.</description>
+    </key>
+  </schema>
+</schemalist>

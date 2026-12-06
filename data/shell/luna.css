@@ -71,7 +71,8 @@
 }
 
 /* start button: green, square on the left, rounded on the right, italic label */
-#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu {
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu,
+#panel.dashtopanelMainPanel #panelLeft .panel-button.dm-start {
   background-gradient-direction: vertical;
   background-gradient-start: #4fb34a;
   background-gradient-end: #2f8a2c;
@@ -80,18 +81,24 @@
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
   margin: 0 6px 0 0;
 }
-#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:hover {
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:hover,
+#panel.dashtopanelMainPanel #panelLeft .panel-button.dm-start:hover {
   background-gradient-start: #5ec958;
   background-gradient-end: #379a33;
 }
 #panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:active,
-#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:checked {
+#panel.dashtopanelMainPanel #panelLeft .panel-button.dm-start:active,
+#panel.dashtopanelMainPanel #panelLeft .panel-button.arcmenu-panel-menu:checked,
+#panel.dashtopanelMainPanel #panelLeft .panel-button.dm-start:checked {
   background-gradient-start: #2a7a27;
   background-gradient-end: #3f9a3b;
 }
-.arcmenu-panel-menu StLabel.arcmenu-menu-button {
+.arcmenu-panel-menu StLabel.arcmenu-menu-button,
+.dm-start .dm-button-label {
   font-style: italic;
   font-weight: bold;
   font-size: 12pt;
   text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
 }
+.dm-start .dm-button-label { color: #ffffff; }
+.dm-start .dm-button-icon { icon-size: 20px; }

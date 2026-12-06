@@ -206,6 +206,42 @@ def _hash_image_urls(css: str, asset_dir: Path) -> str:
     return _URL_RE.sub(repl, css)
 
 
+MENU_LOGOUT_HINT = ("The classic menus were installed. Log out and back in once to use them; "
+                    "until then the previous menu is shown.")
+MENU_UPDATE_HINT = "The classic menus were updated. Log out and back in once to load the new version."
+
+
+def _tree_hash(root: Path) -> str:
+    """Hash of a folder's files, ignoring compiled schemas."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in root.rglob("*") if p.is_file()):
+        if f.name == "gschemas.compiled" or "__pycache__" in f.parts:
+            continue
+        h.update(str(f.relative_to(root)).encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
+
+
+def install_bundled_extension(uuid: str, data_dir: Path | None = None) -> bool:
+    """Copy an extension shipped with DeskMorph into the user's extensions
+    folder and compile its settings schema. Returns True if files changed."""
+    data_dir = data_dir or paths.app_data_dir()
+    src = data_dir / "shell-extension" / uuid
+    dst = paths.extensions_dir() / uuid
+    if dst.is_dir() and _tree_hash(src) == _tree_hash(dst):
+        return False
+    if dst.exists():
+        shutil.rmtree(dst)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("gschemas.compiled", "__pycache__"))
+    schemas = dst / "schemas"
+    if schemas.is_dir():
+        tool = shutil.which("glib-compile-schemas")
+        if not tool:
+            raise RuntimeError("glib-compile-schemas is missing (package libglib2.0-bin)")
+        subprocess.run([tool, str(schemas)], check=True, capture_output=True)
+    return True
+
+
 X11_FRAMES = "mutter-x11-frames"
 
 
@@ -379,18 +415,37 @@ class Applier:
 
         # Before the extensions: GNOME Shell loads a newly installed extension at
         # once, and a failed load is remembered until the next login.
-        if sysdeps.needs_gmenu(profile.extensions) and not sysdeps.gmenu_installed():
-            self.progress("The start menu needs a system library…")
+        menu_ext = [profiles.CLASSIC_MENU] if profile.classic_menu else []
+        missing = sysdeps.missing_packages(profile.extensions + menu_ext)
+        if missing:
+            self.progress("This look needs system libraries…")
             try:
-                sysdeps.ensure_gmenu(self.progress)
+                sysdeps.install(missing, self.progress)
             except Exception as exc:
-                result.warnings.append(f"Could not install {sysdeps.GMENU_PACKAGE}: {exc}")
+                result.warnings.append(f"Could not install {', '.join(missing)}: {exc}")
 
         self.progress("Checking Shell extensions…")
-        wanted_exts = list(profile.extensions)
         installed = self.ext.list()
-        for uuid in profile.extensions:
-            if uuid in installed:
+        wanted_exts = list(profile.extensions)
+        menu_ready = False
+        if profile.classic_menu:
+            menu = profiles.CLASSIC_MENU
+            changed = install_bundled_extension(menu)
+            info = installed.get(menu)
+            # GNOME Shell only discovers a new extension folder at login, and
+            # keeps running the code it loaded until the next login.
+            menu_ready = info is not None and not info.has_error
+            if not menu_ready:
+                result.needs_logout = True
+                result.warnings.append(MENU_LOGOUT_HINT)
+            elif changed:
+                result.needs_logout = True
+                result.warnings.append(MENU_UPDATE_HINT)
+            wanted_exts.append(menu)
+            if menu_ready:
+                wanted_exts = [u for u in wanted_exts if u not in profile.menu_replaces]
+        for uuid in list(wanted_exts):
+            if uuid in installed or uuid == profiles.CLASSIC_MENU:
                 continue
             try:
                 self.ext.install(uuid, self.progress)
@@ -401,7 +456,7 @@ class Applier:
                 result.warnings.append(
                     f"Skipped the optional extension {uuid.split('@')[0]} ({exc}). "
                     "Apply the look again to retry.")
-        result.needs_logout = self.ext.needs_logout
+        result.needs_logout = result.needs_logout or self.ext.needs_logout
 
         self.progress("Applying layout…")
         version = shell_version(self.ext)
@@ -446,7 +501,7 @@ class Applier:
         for uuid in sysdeps.GMENU_EXTENSIONS:
             if uuid in profile.extensions and self.ext.load_failed(uuid):
                 self.ext.retry(uuid)  # the library may have been installed since
-        if ARCMENU in profile.extensions and DASH_TO_PANEL in profile.extensions:
+        if ARCMENU in wanted_exts and DASH_TO_PANEL in wanted_exts:
             time.sleep(0.7)  # let the Shell try to load ArcMenu
             if self.ext.load_failed(ARCMENU):
                 show_apps_button_as_start(self.dconf)
@@ -457,7 +512,7 @@ class Applier:
 
         apply_gtk4(var.gtk4 if gtk4_override else None)
 
-        for uuid in profile.extensions:
+        for uuid in wanted_exts:
             errs = self.ext.errors(uuid)
             if errs and not (uuid in sysdeps.GMENU_EXTENSIONS and
                              (menu_hint or not sysdeps.gmenu_installed())):
@@ -499,12 +554,7 @@ class Applier:
         """Copy the quick-switch extension into the user's extensions folder and
         enable it. Returns True if a logout is needed before it shows up."""
         data_dir = data_dir or paths.app_data_dir()
-        src = data_dir / "shell-extension" / COMPANION
-        dst = paths.extensions_dir() / COMPANION
-        if dst.exists():
-            shutil.rmtree(dst)
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copytree(src, dst)
+        install_bundled_extension(COMPANION, data_dir)
         self.ext.set_enabled_set([COMPANION], [COMPANION])
         # A brand-new extension folder is only discovered by GNOME Shell on login.
         return not self.ext.is_installed(COMPANION)

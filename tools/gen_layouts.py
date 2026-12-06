@@ -262,6 +262,7 @@ write(
         "hide-overview-on-startup": "true",
     }),
     desktop_icons(home=True, trash=True, volumes=False),  # documents, Recycle Bin
+    section("deskmorph-menu", {"style": q("xp")}),  # DeskMorph Classic Menus
 )
 
 # ---------------------------------------------------------------- Classic 98
@@ -303,6 +304,7 @@ write(
         "hide-overview-on-startup": "true",
     }),
     desktop_icons(home=True, trash=True, volumes=False),
+    section("deskmorph-menu", {"style": q("win98")}),  # DeskMorph Classic Menus
 )
 
 # ---------------------------------------------------------------- Human
@@ -350,4 +352,5 @@ write(
     }),
     just_perfection(**{"activities-button": "false"}),
     desktop_icons(home=False, trash=False, volumes=True, volumes_opposite=False),
+    section("deskmorph-menu", {"style": q("gnome2")}),  # DeskMorph Classic Menus
 )

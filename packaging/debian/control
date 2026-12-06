@@ -4,7 +4,7 @@ Section: gnome
 Priority: optional
 Architecture: all
 Maintainer: Tahrik Studio <deskmorph@users.noreply.github.com>
-Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.5), dconf-cli, gnome-shell (>= 45), gir1.2-gmenu-3.0
+Depends: python3 (>= 3.11), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.5), dconf-cli, gnome-shell (>= 45), gir1.2-gmenu-3.0, gir1.2-gnomedesktop-3.0, libglib2.0-bin
 Recommends: fontconfig, gtk-update-icon-cache
 Homepage: https://github.com/Tahrik-OSS/deskmorph
 Description: switch the whole GNOME desktop look and layout with one click
