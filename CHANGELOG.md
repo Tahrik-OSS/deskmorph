@@ -7,6 +7,12 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Signed apt repository for Debian and Ubuntu at <https://tahrik-oss.github.io/deskmorph/apt>,
+  rebuilt from the GitHub releases after every release. See the README for the install
+  commands.
+
 ## [0.1.4] - 2026-12-06
 
 ### Fixed

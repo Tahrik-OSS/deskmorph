@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeskMorph apt repository</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #222; }
+  pre { background: #f4f4f4; padding: .8rem 1rem; overflow-x: auto; border-radius: 6px; }
+  code { font-family: ui-monospace, monospace; font-size: .92em; }
+</style>
+</head>
+<body>
+<h1>DeskMorph apt repository</h1>
+<p>Signed apt repository for <a href="https://github.com/Tahrik-OSS/deskmorph">DeskMorph</a>,
+a one-click desktop look switcher for GNOME. It works on Debian 13 and Ubuntu 24.04 or newer.
+Updates arrive with your normal system updates.</p>
+
+<h2>Install</h2>
+<pre><code>sudo curl -fsSLo /usr/share/keyrings/deskmorph.gpg https://tahrik-oss.github.io/deskmorph/apt/deskmorph.gpg
+sudo curl -fsSLo /etc/apt/sources.list.d/deskmorph.sources https://tahrik-oss.github.io/deskmorph/apt/deskmorph.sources
+sudo apt update
+sudo apt install deskmorph</code></pre>
+
+<h2>Remove</h2>
+<pre><code>sudo apt remove deskmorph
+sudo rm /etc/apt/sources.list.d/deskmorph.sources /usr/share/keyrings/deskmorph.gpg
+sudo apt update</code></pre>
+
+<h2>Files</h2>
+<ul>
+  <li><a href="deskmorph.gpg">deskmorph.gpg</a>: signing key (binary, for <code>Signed-By</code>)</li>
+  <li><a href="deskmorph.asc">deskmorph.asc</a>: signing key (armored)</li>
+  <li><a href="deskmorph.sources">deskmorph.sources</a>: apt source entry</li>
+</ul>
+</body>
+</html>

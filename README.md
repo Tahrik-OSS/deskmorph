@@ -86,9 +86,23 @@ reverse at any moment.
 
 ## Install DeskMorph
 
+### Debian and Ubuntu (apt repository)
+
+Add the DeskMorph apt repository once, and new versions arrive with your normal system updates.
+It works on Debian 13 and Ubuntu 24.04 or newer.
+
+```sh
+sudo curl -fsSLo /usr/share/keyrings/deskmorph.gpg https://tahrik-oss.github.io/deskmorph/apt/deskmorph.gpg
+sudo curl -fsSLo /etc/apt/sources.list.d/deskmorph.sources https://tahrik-oss.github.io/deskmorph/apt/deskmorph.sources
+sudo apt update
+sudo apt install deskmorph
+```
+
+To remove the repository later, delete those two files and run `sudo apt update`.
+
 ### Debian and Ubuntu (.deb)
 
-Download the `.deb` from the [latest release](https://github.com/Tahrik-OSS/deskmorph/releases),
+Or download the `.deb` from the [latest release](https://github.com/Tahrik-OSS/deskmorph/releases),
 then:
 
 ```sh

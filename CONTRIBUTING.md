@@ -51,7 +51,7 @@ or Super+Shift+R.
 | `data/shell/`, `data/gtk4/` | DeskMorph's Shell and libadwaita styling per look |
 | `tools/gen_layouts.py` | Generates the layout `.ini` files |
 | `data/previews/` | Screenshots of each look (1366×768), taken in a nested GNOME Shell with neutral user data |
-| `packaging/` | Debian package, local Flatpak manifest and the Flathub manifest with submission notes (`packaging/flathub/`) |
+| `packaging/` | Debian package, apt repository scripts (`packaging/apt/`), local Flatpak manifest and the Flathub manifest with submission notes (`packaging/flathub/`) |
 | `tests/` | Unit tests |
 
 ## Adding or changing a look
