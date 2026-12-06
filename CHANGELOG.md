@@ -7,6 +7,11 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Desktop icons in every look through Desktop Icons NG: home folder and Recycle Bin in
+  Luna and Classic 98, Recycle Bin in Redmond 11, drives in Cupertino and Human.
+
 ### Fixed
 
 - Title bars of X11 (XWayland) windows now follow the new look right away. Mutter's

@@ -144,7 +144,7 @@ deskmorph install-quick-switch      # add a look menu to the top bar or taskbar
 | GTK 3 apps, window borders | `org.gnome.desktop.interface gtk-theme` |
 | GTK 4 / libadwaita apps | Theme CSS copied into `~/.config/gtk-4.0` (can be turned off in the menu) |
 | Top bar, menus, overview | User Themes extension with a generated Shell theme per look: the upstream theme plus DeskMorph's panel and start-menu styling (`data/shell/<look>.css`) |
-| Dock, taskbar, start menu | Dash to Dock, Dash to Panel, ArcMenu, apps-menu, places-menu, Global Menu, Just Perfection |
+| Dock, taskbar, start menu, desktop icons | Dash to Dock, Dash to Panel, ArcMenu, apps-menu, places-menu, Global Menu, Just Perfection, Desktop Icons NG |
 | Icons, cursor, fonts, wallpaper, sounds | GNOME settings via `dconf` |
 
 Shell extensions are installed through GNOME Shell's own installer
@@ -228,7 +228,7 @@ Linux users find it. Sharing a screenshot of your favourite look also helps a lo
 | Human-Classic theme, wallpapers, start icons, previews | GPL-3.0 / CC0 | DeskMorph |
 
 Thanks to the authors of Dash to Dock, Dash to Panel, ArcMenu, Blur my Shell, Global Menu,
-Just Perfection and the GNOME Shell extensions project.
+Just Perfection, Desktop Icons NG and the GNOME Shell extensions project.
 
 ## About
 

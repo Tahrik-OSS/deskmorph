@@ -19,9 +19,12 @@ from .extensions import USER_THEME
 # moves the clock to the right of the top bar, hides Activities
 JUST_PERFECTION = "just-perfection-desktop@just-perfection"
 
+# icons on the desktop (home folder, trash, drives)
+DESKTOP_ICONS = "ding@rastersoft.com"
+
 # Extensions that only polish a look. If one cannot be installed (the user
 # declines GNOME's dialog, no network), the look is applied without it.
-OPTIONAL_EXTENSIONS = {JUST_PERFECTION}
+OPTIONAL_EXTENSIONS = {JUST_PERFECTION, DESKTOP_ICONS}
 
 IFACE = "/org/gnome/desktop/interface/"
 WM = "/org/gnome/desktop/wm/preferences/"
@@ -84,7 +87,7 @@ PROFILES: list[Profile] = [
         assets=["whitesur-gtk", "whitesur-icons", "whitesur-cursors",
                 "whitesur-wallpaper-light", "whitesur-wallpaper-dark", "inter-font"],
         extensions=[USER_THEME, "dash-to-dock@micxgx.gmail.com", "blur-my-shell@aunetx",
-                    "globalmenu@ShiroOSL.github.io", JUST_PERFECTION],
+                    "globalmenu@ShiroOSL.github.io", JUST_PERFECTION, DESKTOP_ICONS],
         layout="cupertino",
         base={
             IFACE + "cursor-theme": "'WhiteSur-cursors'",
@@ -116,7 +119,8 @@ PROFILES: list[Profile] = [
         inspired_by="Windows 11",
         description="Centered taskbar with start menu, tray and clock on the right.",
         assets=["fluent-gtk", "win11-icons", "fluent-cursors", "deskmorph-art"],
-        extensions=[USER_THEME, "dash-to-panel@jderose9.github.com", "arcmenu@arcmenu.com"],
+        extensions=[USER_THEME, "dash-to-panel@jderose9.github.com", "arcmenu@arcmenu.com",
+                    DESKTOP_ICONS],
         layout="redmond11",
         base={
             IFACE + "font-name": "'Noto Sans 10'",
@@ -149,7 +153,8 @@ PROFILES: list[Profile] = [
         inspired_by="Windows XP",
         description="Blue taskbar with a green start button, window titles on the taskbar.",
         assets=["xp-gtk", "xp-icons", "dmz-cursors", "deskmorph-art"],
-        extensions=[USER_THEME, "dash-to-panel@jderose9.github.com", "arcmenu@arcmenu.com"],
+        extensions=[USER_THEME, "dash-to-panel@jderose9.github.com", "arcmenu@arcmenu.com",
+                    DESKTOP_ICONS],
         layout="luna",
         base={
             IFACE + "gtk-theme": "'Windows XP Luna'",
@@ -172,7 +177,8 @@ PROFILES: list[Profile] = [
         inspired_by="Windows 98",
         description="Grey taskbar, classic Start menu, teal desktop and retro sounds.",
         assets=["chicago95", "deskmorph-art"],
-        extensions=[USER_THEME, "dash-to-panel@jderose9.github.com", "arcmenu@arcmenu.com"],
+        extensions=[USER_THEME, "dash-to-panel@jderose9.github.com", "arcmenu@arcmenu.com",
+                    DESKTOP_ICONS],
         layout="classic98",
         base={
             IFACE + "gtk-theme": "'Chicago95'",
@@ -210,7 +216,7 @@ PROFILES: list[Profile] = [
                     # bottom window list; Dash to Panel instead of the window-list
                     # extension because its colours can be fully restyled
                     "dash-to-panel@jderose9.github.com",
-                    JUST_PERFECTION],
+                    JUST_PERFECTION, DESKTOP_ICONS],
         layout="human",
         base={
             IFACE + "gtk-theme": "'Human-Classic'",
@@ -256,6 +262,7 @@ def managed_keys() -> list[str]:
 
 # Whole extension settings directories DeskMorph rewrites per look.
 MANAGED_DIRS = [
+    "/org/gnome/shell/extensions/ding/",
     "/org/gnome/shell/extensions/dash-to-dock/",
     "/org/gnome/shell/extensions/dash-to-panel/",
     "/org/gnome/shell/extensions/arcmenu/",

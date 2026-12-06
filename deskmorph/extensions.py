@@ -41,6 +41,7 @@ LAYOUT_EXTENSIONS = [
     "globalmenu@ShiroOSL.github.io",
     "just-perfection-desktop@just-perfection",
     "ubuntu-dock@ubuntu.com",
+    "ding@rastersoft.com",
 ]
 USER_THEME = "user-theme@gnome-shell-extensions.gcampax.github.com"
 COMPANION = "deskmorph@deskmorph.github.io"
