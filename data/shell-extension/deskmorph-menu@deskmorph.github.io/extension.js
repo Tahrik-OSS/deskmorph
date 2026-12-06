@@ -245,7 +245,7 @@ const Cascade = class {
         this._overlay = overlay;
         this._button = button;
         overlay.connect('button-press-event', (_a, event) => {
-            if (event.get_source() === overlay) {
+            if (global.stage.get_event_actor(event) === overlay) {
                 this.close();
                 return Clutter.EVENT_STOP;
             }
@@ -259,7 +259,7 @@ const Cascade = class {
             return Clutter.EVENT_PROPAGATE;
         });
         overlay.connect('motion-event', (_a, event) => {
-            if (event.get_source() === overlay && this.onOverlayMotion)
+            if (global.stage.get_event_actor(event) === overlay && this.onOverlayMotion)
                 this.onOverlayMotion(event);
             return Clutter.EVENT_PROPAGATE;
         });
