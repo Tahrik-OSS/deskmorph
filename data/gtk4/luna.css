@@ -35,7 +35,9 @@
 }
 
 headerbar { background-image: linear-gradient(to bottom, #3c8cf3, #0054e3); color: #ffffff; }
-headerbar:backdrop { background-image: none; }
+/* XP draws inactive title bars in pale blue, not in the window colour */
+headerbar:backdrop { background-image: linear-gradient(to bottom, #a6c0f0, #7b9fe3); color: #e3ebfa; }
+headerbar:backdrop .title { color: #e3ebfa; text-shadow: none; }
 headerbar { border-radius: 8px 8px 0 0; }
 button.suggested-action { background-image: linear-gradient(to bottom, #5fbf5f, #2e8b2e); color: #ffffff; }
 
@@ -57,8 +59,9 @@ button:not(.flat):active, button:not(.flat):checked {
 button.suggested-action { border: 1px solid #1e6b1e; border-radius: 3px; }
 entry, spinbutton { border: 1px solid #7f9db9; border-radius: 0; background-color: #ffffff; }
 
-/* title bar buttons: square blue with white edge, red close */
-headerbar windowcontrols button {
+/* title bar buttons: square blue with white edge, red close.
+ * The :not() chain outranks the generic XP button rule above. */
+windowcontrols > button:not(.flat):not(.link):not(.suggested-action):not(.destructive-action) {
   min-width: 21px; min-height: 21px; padding: 0; margin: 0 1px;
   border: 1px solid #ffffff;
   border-radius: 3px;
@@ -66,11 +69,16 @@ headerbar windowcontrols button {
   color: #ffffff;
   box-shadow: none;
 }
-headerbar windowcontrols button:hover { background-image: linear-gradient(to bottom, #7cb2fa, #2b6ae6); }
-headerbar windowcontrols button.close { background-image: linear-gradient(to bottom, #e9825f, #c43a1a); }
-headerbar windowcontrols button.close:hover { background-image: linear-gradient(to bottom, #f39a7a, #d64a28); }
+windowcontrols > button:not(.flat):not(.link):not(.suggested-action):not(.destructive-action):hover { background-image: linear-gradient(to bottom, #7cb2fa, #2b6ae6); box-shadow: none; }
+windowcontrols > button.close:not(.flat):not(.link):not(.suggested-action):not(.destructive-action) { background-image: linear-gradient(to bottom, #e9825f, #c43a1a); }
+windowcontrols > button.close:not(.flat):not(.link):not(.suggested-action):not(.destructive-action):hover { background-image: linear-gradient(to bottom, #f39a7a, #d64a28); }
+windowcontrols > button:not(.flat):not(.link):not(.suggested-action):not(.destructive-action):backdrop { opacity: 0.75; }
 headerbar > windowhandle button:not(.suggested-action):not(.destructive-action) {
   color: #ffffff;
 }
 headerbar .title { color: #ffffff; font-weight: bold; text-shadow: 1px 1px #0a246a; }
 headerbar .subtitle { color: #dce8fb; }
+/* libadwaita paints a round plate behind the button icon; XP buttons have none */
+windowcontrols > button > image { background: none; box-shadow: none; }
+/* XP does not fade the title bar contents of inactive windows */
+headerbar:backdrop > windowhandle, .top-bar:backdrop > windowhandle, .bottom-bar:backdrop > windowhandle { filter: none; }
